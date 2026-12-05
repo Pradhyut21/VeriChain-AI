@@ -56,9 +56,12 @@ test("reviews synthetic conflicting evidence and verifies the ledger", async ({
     page.getByText("Evidence reliability", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Browse nodes" }).click();
-  await page.getByRole("button", { name: "quotation.json" }).click();
+  await page
+    .getByRole("button", { name: "quotation.json", exact: true })
+    .click();
   await expect(page.getByText("JSON root $", { exact: false })).toBeVisible();
   await page.getByText("Record reviewed outcome", { exact: true }).click();
+  await page.getByLabel("Observed disposition").selectOption("BLOCK");
   await page.getByLabel("Reviewer", { exact: true }).fill("Synthetic reviewer");
   await page.getByLabel("Verification reference").fill("browser-test/review");
   await page
@@ -70,6 +73,19 @@ test("reviews synthetic conflicting evidence and verifies the ledger", async ({
   await expect(
     page.getByText("Outcome recorded", { exact: true }),
   ).toBeVisible();
+  const attribution = page.getByRole("region", { name: "Error attribution" });
+  await expect(attribution).toContainText("The sealed receipt says REVIEW.");
+  await expect(attribution).toContainText("The reviewer reported BLOCK.");
+  await expect(attribution).toContainText(
+    "The cause of the disagreement remains undetermined.",
+  );
+  const quotation = attribution.getByRole("button", {
+    name: "Inspect quotation.json evidence",
+  });
+  await quotation.first().click();
+  const source = page.getByRole("region", { name: "Source evidence" });
+  await expect(source).toBeFocused();
+  await expect(source).toContainText("JSON root $");
   await page.getByRole("link", { name: "Review queue" }).click();
   await expect(
     page.getByRole("heading", { name: "Review queue" }),
@@ -82,6 +98,10 @@ test("reviews synthetic conflicting evidence and verifies the ledger", async ({
   await expect(
     page.getByRole("heading", { name: "VeriChain TrustBench" }),
   ).toBeVisible();
+  await expect(page.getByText("0/164 unsafe approvals")).toBeVisible();
+  await expect(page.getByText("Altered ledger record detected")).toBeVisible();
+  await expect(page.getByText("AVeriTeC development split")).toBeVisible();
+  await expect(page.getByText("Multi-passage evidence gate")).toBeVisible();
   await page.getByRole("link", { name: "Overview" }).click();
   await expect(
     page.getByRole("heading", { name: "Decision overview" }),

@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public DeBERTa tokenizer file SHA-256, pinned for reproduction"
+condition = "AND"
+paths = ['''^benchmark/(real_claim_eval\.py|results/real-evidence-summary\.json)$''']
+regexes = ['''5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964''']

@@ -22,13 +22,28 @@ def transport(request):
                 "decision": decision,
                 "policy_version": "procurement/1.0.0",
                 "policy_hash": "1" * 64,
-                "findings": [],
+                "findings": [
+                    {
+                        "code": "EVIDENCE_CONFLICT",
+                        "disposition": "REVIEW",
+                        "message": "The quotation disagrees with the purchase order.",
+                        "evidence_ids": core.contradiction_ids,
+                    }
+                ]
+                if core.contradiction_ids
+                else [],
                 "ledger_sequence": 1,
                 "ledger_hash": "2" * 64,
             },
         )
     if request.url.path == "/v1/ledger/append":
-        assert json.loads(request.content)["observed_decision"] == "APPROVE"
+        assert set(json.loads(request.content)) == {
+            "observed_decision",
+            "reviewer",
+            "verification_reference",
+            "synthetic",
+            "reference",
+        }
         return httpx.Response(
             200, json={"sequence": 2, "hash": "3" * 64, "timestamp": "2026-12-05T12:00:00Z"}
         )
@@ -58,10 +73,44 @@ def test_scenario_idempotency_graph_and_outcome(tmp_path):
             "verified": True,
         }
         assert client.post(f"/api/v1/decisions/{key}/outcome", json=payload).status_code == 200
+        assert client.get(f"/api/v1/decisions/{key}").json()["outcome_attribution"] is None
         assert client.get("/api/v1/metrics").json()["feedback"]["synthetic"]["correct"] == 1
         later = client.post("/api/v1/scenarios/clean/run").json()
         assert later["reliability"]["score"] > first_score
         assert later["reliability"]["feedback_samples"] == 1
+
+
+def test_disagreement_links_receipt_findings_to_sources_and_preserves_the_receipt(tmp_path):
+    app = create_app(
+        tmp_path / "ai.sqlite", "http://core", transport=httpx.MockTransport(transport)
+    )
+    with TestClient(app) as client:
+        result = client.post("/api/v1/scenarios/conflict/run").json()
+        detail = f"/api/v1/decisions/{result['id']}"
+        assert client.get(detail).json()["outcome_attribution"] is None
+        payload = {
+            "observed_decision": "BLOCK",
+            "reviewer": "Synthetic reviewer",
+            "verification_reference": "fixture/reconciliation",
+            "verified": True,
+        }
+        feedback = client.post(f"{detail}/outcome", json=payload)
+        assert feedback.status_code == 200
+        recorded = client.get(detail).json()
+        assert recorded["receipt"] == result["receipt"]
+        assert recorded["outcome"]["ledger_sequence"] == 2
+        assert recorded["outcome_attribution"] == {
+            "recorded_decision": "REVIEW",
+            "reviewed_decision": "BLOCK",
+            "determining_findings": result["receipt"]["findings"],
+            "disagreement_cause": "undetermined",
+        }
+        evidence_ids = recorded["outcome_attribution"]["determining_findings"][0]["evidence_ids"]
+        sources = {
+            node["id"]: node["source"] for node in recorded["graph"]["nodes"] if "source" in node
+        }
+        assert evidence_ids
+        assert all(sources[id_]["locator"] and sources[id_]["excerpt"] for id_ in evidence_ids)
 
 
 def test_invalid_contract_and_unavailable_core_are_structured(tmp_path):

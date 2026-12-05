@@ -1,0 +1,122 @@
+[
+  {
+    "case_index": 18,
+    "challenge": "A rule for one jurisdiction cannot settle a broad claim about ballot deadlines.",
+    "category": "jurisdiction_scope"
+  },
+  {
+    "case_index": 47,
+    "challenge": "Statements from different dates and debate contexts must be reconciled before assigning one position.",
+    "category": "cross_date_quote"
+  },
+  {
+    "case_index": 60,
+    "challenge": "The evidence describes overlapping benefit programs and different percentages. A single rate cannot establish the combined payout.",
+    "category": "combined_rate"
+  },
+  {
+    "case_index": 73,
+    "challenge": "The same news report presents competing accounts. The system must distinguish allegations from established facts.",
+    "category": "opposed_accounts"
+  },
+  {
+    "case_index": 148,
+    "challenge": "An entry rule applies to a defined group. The broader travel claim requires accounting for exceptions.",
+    "category": "exception_scope"
+  },
+  {
+    "case_index": 353,
+    "challenge": "Separate legal provisions describe an exemption and an exception. The conditions matter more than the shared wording.",
+    "category": "conditional_liability"
+  },
+  {
+    "case_index": 370,
+    "challenge": "An official rate schedule distinguishes product categories. Similar product descriptions do not imply identical tax treatment.",
+    "category": "classification_scope"
+  },
+  {
+    "case_index": 404,
+    "challenge": "Ownership, operational partnerships and employment effects are distinct, even when discussed in the same sources.",
+    "category": "compound_claim"
+  },
+  {
+    "case_index": 15,
+    "challenge": "National and regional statistics do not isolate the effect of barriers in the specifically affected areas.",
+    "category": "aggregate_causation"
+  },
+  {
+    "case_index": 142,
+    "challenge": "An excess-death estimate does not identify the alleged cause or establish the exact figure attributed to it.",
+    "category": "number_with_cause"
+  },
+  {
+    "case_index": 192,
+    "challenge": "Sources use different grades of fuel, local currencies and reporting periods. The figures are not directly comparable.",
+    "category": "mixed_units"
+  },
+  {
+    "case_index": 225,
+    "challenge": "Company operating revenue is a different measure from a commodity price change.",
+    "category": "different_measure"
+  },
+  {
+    "case_index": 282,
+    "challenge": "Evidence for a broad international agreement does not establish a transfer of a specific resource right.",
+    "category": "entity_scope"
+  },
+  {
+    "case_index": 328,
+    "challenge": "A survey of a particular subgroup does not provide a rate for all pupils.",
+    "category": "population_denominator"
+  },
+  {
+    "case_index": 354,
+    "challenge": "The cited statistic establishes an endpoint. Measuring a change requires a comparable baseline.",
+    "category": "one_endpoint"
+  },
+  {
+    "case_index": 483,
+    "challenge": "An official table mixes appropriations, actuals and a request. None alone establishes the asserted purpose and total.",
+    "category": "budget_vs_actual"
+  },
+  {
+    "case_index": 146,
+    "challenge": "Separate labor reports must be aligned to the relevant start and end points for both quantities.",
+    "category": "time_series"
+  },
+  {
+    "case_index": 224,
+    "challenge": "One source identifies the historical milestone and another reports a population count. They need a common year.",
+    "category": "cross_source_date"
+  },
+  {
+    "case_index": 406,
+    "challenge": "Ceremony reporting can support that a handover occurred without stating how many vehicles were procured.",
+    "category": "procurement_quantity"
+  },
+  {
+    "case_index": 449,
+    "challenge": "Dated reports from different municipalities can establish that the event occurred in some places without proving a nationwide pattern.",
+    "category": "existential_claim"
+  },
+  {
+    "case_index": 112,
+    "challenge": "Computing the ratio requires separating median household figures from averages in the same source.",
+    "category": "ratio_comparison"
+  },
+  {
+    "case_index": 292,
+    "challenge": "Prior-election turnout and later totals do not answer a forecast tied to the original cutoff date.",
+    "category": "forecast_cutoff"
+  },
+  {
+    "case_index": 304,
+    "challenge": "The word suspected must not be treated as a confirmed event when comparing dates.",
+    "category": "suspected_vs_confirmed"
+  },
+  {
+    "case_index": 484,
+    "challenge": "A program-wide estimate does not establish an individual government's monthly allocation.",
+    "category": "allocation_scope"
+  }
+]

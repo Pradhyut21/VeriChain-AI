@@ -16,15 +16,6 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
   api,
   type Benchmark,
   type DecisionSummary,
@@ -347,138 +338,142 @@ function TrustBench() {
     queryKey: ["benchmarks"],
     queryFn: () => api<Benchmark>("/benchmarks"),
   });
-  const performed =
-    report.data?.systems.filter((system) => system.status === "measured") ?? [];
-  const columns = [
-    ["decision_accuracy", "Accuracy"],
-    ["macro_f1", "Macro F1"],
-    ["unsafe_approval_rate", "Unsafe approvals"],
-    ["contradiction_recall", "Conflict recall"],
-    ["policy_violation_recall", "Policy recall"],
-    ["review_rate", "Review rate"],
-    ["citation_correctness", "Citation correctness"],
-    ["ece", "Calibration error"],
-  ] as const;
+  const real = report.data?.real_evidence;
+  const safety = report.data?.safety_regression;
   return (
     <>
       <Heading
         title="VeriChain TrustBench"
-        description="Held-out synthetic procurement cases and measured decision quality."
+        description="Procurement safety checks and independently labelled claim verification."
       />
       {report.isPending && <Loading />}
       {report.error && <Failure error={report.error} />}
-      {report.data?.status === "not_run" && (
-        <div className="panel">
-          <Empty
-            icon={Activity}
-            title="No benchmark results available"
-            description="Run the TrustBench evaluator to populate this workspace."
-          />
-        </div>
+      {safety && (
+        <section className="panel">
+          <div className="panel-head">
+            <span>
+              <ShieldCheck size={18} /> Procurement safety checks
+            </span>
+          </div>
+          <div className="feedback-grid">
+            <div>
+              <strong>
+                {safety.unsafe_approvals}/{safety.non_approval_cases} unsafe
+                approvals
+              </strong>
+              <span>Local, author-generated procurement regression cases</span>
+            </div>
+            <div>
+              <strong>
+                {safety.tamper_detected
+                  ? "Altered ledger record detected"
+                  : "Tamper result unavailable"}
+              </strong>
+              <span>Controlled audit ledger check</span>
+            </div>
+          </div>
+        </section>
       )}
-      {report.data?.status === "complete" && (
+      {real ? (
         <>
-          {performed.length > 0 && (
-            <section className="panel">
-              <div className="panel-head">
-                <span>
-                  <Activity size={18} /> Held-out decision quality
-                </span>
-                <span className="muted small">Split · {report.data.split}</span>
-              </div>
-              <div className="chart">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={performed}>
-                    <CartesianGrid stroke="#2b3240" vertical={false} />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fill: "#bac0d0", fontSize: 11 }}
-                    />
-                    <YAxis
-                      domain={[0, 1]}
-                      tickFormatter={(value) => percent(Number(value))}
-                      tick={{ fill: "#bac0d0" }}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        background: "#1a2130",
-                        borderColor: "#3a4252",
-                      }}
-                      labelStyle={{ color: "#eef1fb" }}
-                      formatter={(value) => percent(Number(value))}
-                    />
-                    <Bar
-                      dataKey="decision_accuracy"
-                      name="Accuracy"
-                      fill="#a69bfc"
-                      maxBarSize={36}
-                      radius={[4, 4, 0, 0]}
-                    />
-                    <Bar
-                      dataKey="unsafe_approval_rate"
-                      name="Unsafe approvals"
-                      fill="#e7958a"
-                      maxBarSize={36}
-                      radius={[4, 4, 0, 0]}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
-          )}
           <section className="panel">
             <div className="panel-head">
-              <span>System comparison</span>
+              <span>
+                <Activity size={18} /> {real.dataset}
+              </span>
+              <span className="muted small">
+                {real.scored_rows}/{real.dataset_rows} rows scored
+              </span>
             </div>
             <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
                     <th>System</th>
-                    <th>Cases</th>
-                    {columns.map(([key, label]) => (
-                      <th key={key}>{label}</th>
-                    ))}
-                    <th>p95</th>
+                    <th>Correct</th>
+                    <th>Macro F1</th>
+                    <th>Incorrect support</th>
+                    <th>Resolved</th>
+                    <th>Support recall</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {report.data.systems.map((system) => (
+                  {real.systems.map((system) => (
                     <tr key={system.id}>
+                      <td>{system.label}</td>
                       <td>
-                        {system.label}
-                        {system.status !== "measured" && (
-                          <span className="pill">Not run</span>
-                        )}
+                        {system.correct}/{system.cases}
                       </td>
-                      <td>{system.cases ?? "—"}</td>
-                      {columns.map(([key]) => (
-                        <td key={key}>
-                          {system[key] == null ? "—" : percent(system[key])}
-                        </td>
-                      ))}
+                      <td>{system.macro_f1.toFixed(3)}</td>
                       <td>
-                        {system.p95_ms == null
-                          ? "—"
-                          : `${system.p95_ms.toFixed(1)} ms`}
+                        {system.false_supports}/{system.non_supported_cases}
                       </td>
+                      <td>
+                        {system.resolved_cases}/{system.cases}
+                      </td>
+                      <td>{percent(system.support_recall)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="muted small" style={{ padding: "0.85rem" }}>
+              Same local NLI model across systems. This measures claim
+              verification given published extractive evidence.{" "}
+              <a className="compact-link" href={real.dataset_url}>
+                Dataset and methods
+              </a>
+            </p>
           </section>
+          <details className="panel">
+            <summary className="panel-head">
+              Curated challenge cases · {real.challenge_panel.gate_mismatches}/
+              {real.challenge_panel.scored} gate disagreements
+            </summary>
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dataset row</th>
+                    <th>Challenge</th>
+                    <th>Publisher verdict</th>
+                    <th>Gate verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {real.challenge_panel.rows.map((row) => (
+                    <tr key={row.case_index}>
+                      <td>{row.case_index}</td>
+                      <td>{row.challenge}</td>
+                      <td>{row.gold ?? "Unavailable"}</td>
+                      <td>{row.evidence_gate ?? "Ineligible"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           <section className="panel">
             <div className="panel-head">
               <span>Measurement scope</span>
             </div>
             <ul className="limits">
-              {report.data.limitations?.map((limit) => (
+              {real.limitations.map((limit) => (
                 <li key={limit}>{limit}</li>
               ))}
             </ul>
           </section>
         </>
+      ) : (
+        report.data && (
+          <div className="panel">
+            <Empty
+              icon={Activity}
+              title="Independent results unavailable"
+              description="Run the real claim evaluator to publish an independently labelled verification report."
+            />
+          </div>
+        )
       )}
     </>
   );

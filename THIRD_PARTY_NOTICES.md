@@ -1,5 +1,7 @@
 # Third-party notices
 
+The real-evidence evaluator fetches [AVeriTeC](https://fever.ai/dataset/averitec.html) by Michael Schlichtkrull, Zhijiang Guo and Andreas Vlachos (CC BY-NC 4.0). It records results, original case indices and case notes. It also downloads the optional [NLI DeBERTa v3 xsmall model](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) (Apache-2.0), executed through ONNX Runtime and Tokenizers. The repository does not bundle the corpus or model weights.
+
 The original project code lives in the application, infrastructure, tests and benchmark paths in this repository. No prior project implementation or winner project source was vendored. Generated materials are labelled synthetic. See the [research review](RESEARCH.md) and [contribution disclosure](HACKATHON_CONTRIBUTIONS.md).
 
 | Component | Use and license source |

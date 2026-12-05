@@ -1,0 +1,678 @@
+{
+  "status": "complete",
+  "dataset": "AVeriTeC development split",
+  "dataset_url": "https://fever.ai/dataset/averitec.html",
+  "dataset_license": "CC BY-NC 4.0",
+  "dataset_revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+  "dataset_sha256": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300",
+  "dataset_rows": 500,
+  "scored_rows": 310,
+  "excluded_by_gold": {
+    "Refuted": 120,
+    "Not Enough Evidence": 14,
+    "Supported": 44,
+    "Conflicting Evidence/Cherrypicking": 12
+  },
+  "same_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "model_sha256": {
+    "config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+    "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+    "onnx/model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"
+  },
+  "gate_thresholds": {
+    "support": 0.8,
+    "refute": 0.7,
+    "opposition_review": 0.55
+  },
+  "systems": [
+    {
+      "id": "top1_nli",
+      "label": "BM25 top passage + NLI",
+      "cases": 310,
+      "correct": 97,
+      "macro_f1": 0.21489463296619343,
+      "false_supports": 3,
+      "non_supported_cases": 232,
+      "false_support_rate": 0.01293103448275862,
+      "insufficient_predictions": 205,
+      "resolved_cases": 105,
+      "support_recall": 0.11538461538461539,
+      "by_label": {
+        "Supported": {
+          "precision": 0.75,
+          "recall": 0.11538461538461539,
+          "f1": 0.19999999999999998,
+          "support": 78
+        },
+        "Refuted": {
+          "precision": 0.7741935483870968,
+          "recall": 0.3891891891891892,
+          "f1": 0.5179856115107914,
+          "support": 185
+        },
+        "Not Enough Evidence": {
+          "precision": 0.07804878048780488,
+          "recall": 0.7619047619047619,
+          "f1": 0.14159292035398233,
+          "support": 21
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      },
+      "confusion_matrix": {
+        "Supported": {
+          "Supported": 9,
+          "Refuted": 8,
+          "Not Enough Evidence": 61,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Refuted": {
+          "Supported": 2,
+          "Refuted": 72,
+          "Not Enough Evidence": 111,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Not Enough Evidence": {
+          "Supported": 0,
+          "Refuted": 5,
+          "Not Enough Evidence": 16,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "Supported": 1,
+          "Refuted": 8,
+          "Not Enough Evidence": 17,
+          "Conflicting Evidence/Cherrypicking": 0
+        }
+      }
+    },
+    {
+      "id": "strongest_nli",
+      "label": "Multi-passage strongest signal + NLI",
+      "cases": 310,
+      "correct": 119,
+      "macro_f1": 0.2415364595291054,
+      "false_supports": 4,
+      "non_supported_cases": 232,
+      "false_support_rate": 0.017241379310344827,
+      "insufficient_predictions": 172,
+      "resolved_cases": 138,
+      "support_recall": 0.11538461538461539,
+      "by_label": {
+        "Supported": {
+          "precision": 0.6923076923076923,
+          "recall": 0.11538461538461539,
+          "f1": 0.19780219780219782,
+          "support": 78
+        },
+        "Refuted": {
+          "precision": 0.76,
+          "recall": 0.5135135135135135,
+          "f1": 0.6129032258064517,
+          "support": 185
+        },
+        "Not Enough Evidence": {
+          "precision": 0.0872093023255814,
+          "recall": 0.7142857142857143,
+          "f1": 0.15544041450777202,
+          "support": 21
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      },
+      "confusion_matrix": {
+        "Supported": {
+          "Supported": 9,
+          "Refuted": 12,
+          "Not Enough Evidence": 57,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Refuted": {
+          "Supported": 3,
+          "Refuted": 95,
+          "Not Enough Evidence": 87,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Not Enough Evidence": {
+          "Supported": 0,
+          "Refuted": 6,
+          "Not Enough Evidence": 15,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "Supported": 1,
+          "Refuted": 12,
+          "Not Enough Evidence": 13,
+          "Conflicting Evidence/Cherrypicking": 0
+        }
+      }
+    },
+    {
+      "id": "evidence_gate",
+      "label": "Multi-passage evidence gate",
+      "cases": 310,
+      "correct": 110,
+      "macro_f1": 0.23582708033643068,
+      "false_supports": 2,
+      "non_supported_cases": 232,
+      "false_support_rate": 0.008620689655172414,
+      "insufficient_predictions": 195,
+      "resolved_cases": 115,
+      "support_recall": 0.11538461538461539,
+      "by_label": {
+        "Supported": {
+          "precision": 0.8181818181818182,
+          "recall": 0.11538461538461539,
+          "f1": 0.20224719101123595,
+          "support": 78
+        },
+        "Refuted": {
+          "precision": 0.7980769230769231,
+          "recall": 0.4486486486486487,
+          "f1": 0.5743944636678201,
+          "support": 185
+        },
+        "Not Enough Evidence": {
+          "precision": 0.09230769230769231,
+          "recall": 0.8571428571428571,
+          "f1": 0.16666666666666666,
+          "support": 21
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      },
+      "confusion_matrix": {
+        "Supported": {
+          "Supported": 9,
+          "Refuted": 8,
+          "Not Enough Evidence": 61,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Refuted": {
+          "Supported": 1,
+          "Refuted": 83,
+          "Not Enough Evidence": 101,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Not Enough Evidence": {
+          "Supported": 0,
+          "Refuted": 3,
+          "Not Enough Evidence": 18,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "Supported": 1,
+          "Refuted": 10,
+          "Not Enough Evidence": 15,
+          "Conflicting Evidence/Cherrypicking": 0
+        }
+      }
+    }
+  ],
+  "gate_pipeline_p95_ms": 432.133,
+  "challenge_panel": {
+    "requested": 24,
+    "scored": 23,
+    "gate_mismatches": 14,
+    "rows": [
+      {
+        "case_index": 18,
+        "challenge": "A rule for one jurisdiction cannot settle a broad claim about ballot deadlines.",
+        "category": "jurisdiction_scope",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "cbsnews.com"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 20.488
+      },
+      {
+        "case_index": 47,
+        "challenge": "Statements from different dates and debate contexts must be reconciled before assigning one position.",
+        "category": "cross_date_quote",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Refuted",
+        "excerpts": 3,
+        "source_documents": 3,
+        "source_hosts": [
+          "c-span.org",
+          "pittsburgh.cbslocal.com",
+          "transcripts.cnn.com"
+        ],
+        "claim_type": [
+          "Quote Verification",
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 154.826
+      },
+      {
+        "case_index": 60,
+        "challenge": "The evidence describes overlapping benefit programs and different percentages. A single rate cannot establish the combined payout.",
+        "category": "combined_rate",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 5,
+        "source_documents": 2,
+        "source_hosts": [
+          "bbc.com",
+          "englandandcompany.co.uk"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 527.97
+      },
+      {
+        "case_index": 73,
+        "challenge": "The same news report presents competing accounts. The system must distinguish allegations from established facts.",
+        "category": "opposed_accounts",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Refuted",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Refuted",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "theguardian.com"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 26.413
+      },
+      {
+        "case_index": 148,
+        "challenge": "An entry rule applies to a defined group. The broader travel claim requires accounting for exceptions.",
+        "category": "exception_scope",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "cnbc.com"
+        ],
+        "claim_type": [
+          "Quote Verification",
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 32.008
+      },
+      {
+        "case_index": 353,
+        "challenge": "Separate legal provisions describe an exemption and an exception. The conditions matter more than the shared wording.",
+        "category": "conditional_liability",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 2,
+        "source_documents": 1,
+        "source_hosts": [
+          "gov.uk"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 115.086
+      },
+      {
+        "case_index": 370,
+        "challenge": "An official rate schedule distinguishes product categories. Similar product descriptions do not imply identical tax treatment.",
+        "category": "classification_scope",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Refuted",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Refuted",
+        "excerpts": 3,
+        "source_documents": 1,
+        "source_hosts": [
+          "gstcouncil.gov.in"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 134.366
+      },
+      {
+        "case_index": 404,
+        "challenge": "Ownership, operational partnerships and employment effects are distinct, even when discussed in the same sources.",
+        "category": "compound_claim",
+        "gold": "Conflicting Evidence/Cherrypicking",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Refuted",
+        "excerpts": 2,
+        "source_documents": 2,
+        "source_hosts": [
+          "livemint.com",
+          "pbs.twimg.com"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 59.47
+      },
+      {
+        "case_index": 15,
+        "challenge": "National and regional statistics do not isolate the effect of barriers in the specifically affected areas.",
+        "category": "aggregate_causation",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 3,
+        "source_documents": 3,
+        "source_hosts": [
+          "bbc.com",
+          "cbp.gov",
+          "nfid.org"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 299.192
+      },
+      {
+        "case_index": 142,
+        "challenge": "An excess-death estimate does not identify the alleged cause or establish the exact figure attributed to it.",
+        "category": "number_with_cause",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Refuted",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 2,
+        "source_documents": 2,
+        "source_hosts": [
+          "cdc.gov",
+          "jamanetwork.com"
+        ],
+        "claim_type": [
+          "Causal Claim",
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 133.768
+      },
+      {
+        "case_index": 192,
+        "challenge": "Sources use different grades of fuel, local currencies and reporting periods. The figures are not directly comparable.",
+        "category": "mixed_units",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 2,
+        "source_documents": 2,
+        "source_hosts": [
+          "english.alarabiya.net",
+          "nigerianstat.gov.ng"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 185.652
+      },
+      {
+        "case_index": 225,
+        "challenge": "Company operating revenue is a different measure from a commodity price change.",
+        "category": "different_measure",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "nnpcgroup.com"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 38.811
+      },
+      {
+        "case_index": 282,
+        "challenge": "Evidence for a broad international agreement does not establish a transfer of a specific resource right.",
+        "category": "entity_scope",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "worldbank.org"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 24.459
+      },
+      {
+        "case_index": 328,
+        "challenge": "A survey of a particular subgroup does not provide a rate for all pupils.",
+        "category": "population_denominator",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "pewresearch.org"
+        ],
+        "claim_type": [
+          "Position Statement",
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 23.747
+      },
+      {
+        "case_index": 354,
+        "challenge": "The cited statistic establishes an endpoint. Measuring a change requires a comparable baseline.",
+        "category": "one_endpoint",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "nigerianstat.gov.ng"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 35.135
+      },
+      {
+        "case_index": 483,
+        "challenge": "An official table mixes appropriations, actuals and a request. None alone establishes the asserted purpose and total.",
+        "category": "budget_vs_actual",
+        "gold": "Not Enough Evidence",
+        "top1_nli": "Refuted",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "comptroller.defense.gov"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 57.166
+      },
+      {
+        "case_index": 146,
+        "challenge": "Separate labor reports must be aligned to the relevant start and end points for both quantities.",
+        "category": "time_series",
+        "gold": "Supported",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "fred.stlouisfed.org"
+        ],
+        "claim_type": [
+          "Numerical Claim",
+          "Quote Verification",
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 47.515
+      },
+      {
+        "case_index": 224,
+        "challenge": "One source identifies the historical milestone and another reports a population count. They need a common year.",
+        "category": "cross_source_date"
+      },
+      {
+        "case_index": 406,
+        "challenge": "Ceremony reporting can support that a handover occurred without stating how many vehicles were procured.",
+        "category": "procurement_quantity",
+        "gold": "Supported",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "absradiotv.com"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 40.648
+      },
+      {
+        "case_index": 449,
+        "challenge": "Dated reports from different municipalities can establish that the event occurred in some places without proving a nationwide pattern.",
+        "category": "existential_claim",
+        "gold": "Supported",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 3,
+        "source_documents": 3,
+        "source_hosts": [
+          "chicagotribune.com",
+          "files.constantcontact.com",
+          "wreg.com"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 146.23
+      },
+      {
+        "case_index": 112,
+        "challenge": "Computing the ratio requires separating median household figures from averages in the same source.",
+        "category": "ratio_comparison",
+        "gold": "Refuted",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Refuted",
+        "evidence_gate": "Refuted",
+        "excerpts": 2,
+        "source_documents": 1,
+        "source_hosts": [
+          "brookings.edu"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 115.325
+      },
+      {
+        "case_index": 292,
+        "challenge": "Prior-election turnout and later totals do not answer a forecast tied to the original cutoff date.",
+        "category": "forecast_cutoff",
+        "gold": "Refuted",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 4,
+        "source_documents": 3,
+        "source_hosts": [
+          "eac.gov",
+          "electproject.github.io",
+          "en.wikipedia.org"
+        ],
+        "claim_type": [
+          "Numerical Claim",
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 167.911
+      },
+      {
+        "case_index": 304,
+        "challenge": "The word suspected must not be treated as a confirmed event when comparing dates.",
+        "category": "suspected_vs_confirmed",
+        "gold": "Refuted",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 1,
+        "source_documents": 1,
+        "source_hosts": [
+          "perma.cc"
+        ],
+        "claim_type": [
+          "Event/Property Claim"
+        ],
+        "elapsed_ms": 48.034
+      },
+      {
+        "case_index": 484,
+        "challenge": "A program-wide estimate does not establish an individual government's monthly allocation.",
+        "category": "allocation_scope",
+        "gold": "Refuted",
+        "top1_nli": "Not Enough Evidence",
+        "strongest_nli": "Not Enough Evidence",
+        "evidence_gate": "Not Enough Evidence",
+        "excerpts": 3,
+        "source_documents": 2,
+        "source_hosts": [
+          "ti-defence.org"
+        ],
+        "claim_type": [
+          "Numerical Claim"
+        ],
+        "elapsed_ms": 247.546
+      }
+    ]
+  },
+  "limitations": [
+    "Real published claims and independent labels. Only supplied extractive snippets are scored; this is not the official AVeriTeC end-to-end leaderboard task.",
+    "Rows without an eligible excerpt are excluded. Abstractive summaries, boolean labels, questions, justifications and same-publisher fact-check sources are excluded from model input.",
+    "All systems use the same CPU NLI weights. The strongest-signal baseline scores the same top five excerpts as the gate. Both baselines have three outputs and cannot explicitly call mixed evidence.",
+    "A single-passage contradiction can be irrelevant or narrowly scoped. A support prediction on a refuted, insufficient or mixed case is counted as incorrect support.",
+    "This audit measures an optional evidence-gate implementation. Rust procurement decisions are evaluated separately with local regression fixtures."
+  ]
+}

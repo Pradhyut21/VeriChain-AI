@@ -2,6 +2,14 @@
 
 Procurement decision assurance for SpectoV National Hackathon 2026, challenge **SNH-AI-05**. VeriChain checks purchase requests against source evidence and a versioned Rust policy, records a machine-readable audit receipt, then uses reviewer-attested outcomes to adjust later reliability estimates.
 
+## Evaluation results
+
+- **Procurement safety checks.** The prototype approved **0 of 164** cases that were labelled REVIEW or BLOCK, and audit verification detected an altered ledger record in a separate acceptance test. Project authors wrote the synthetic generator and the procurement rules. The historical 252/252 verdict match measures agreement with those fixtures. It does not estimate real-world accuracy. [Acceptance log](benchmark/results/smoke.json) · [Historical regression output](benchmark/results/summary.json)
+- **Independent real evidence.** AVeriTeC supplied the real claims, web-source extracts, and independent verdict labels. We scored 310 of 500 development rows with usable extractive evidence. The optional evidence gate produced **2 incorrect support calls out of 232 non-supported claims**, versus **4 of 232** for the strongest-signal baseline using the same model and passages. The gate resolved fewer claims (115 vs. 138), matched fewer verdicts (110 vs. 119), and recovered only 11.5% of supported claims. [Evaluation and predictions](benchmark/results/REAL_EVIDENCE.md)
+- **Difficult real cases.** We hand-selected 24 unchanged published cases before scoring. The gate disagreed with the publisher on **14 of 23** scored cases. One selected case was ineligible under the excerpt filter. Across the 310 scored rows, the gate recovered **0 of 26** mixed-evidence labels. Case 406 illustrates the limits of single-excerpt reasoning. The retained text showed a vehicle handover and omitted the count needed to verify the procurement claim. [Cases and failure notes](benchmark/results/REAL_EVIDENCE.md)
+
+The external run tests claim verification given published excerpts. Real procurement approvals, full web retrieval, and source authenticity still require independent evaluation.
+
 ## Run locally with Docker Compose
 
 Requires Docker with the Compose v2 plugin. Run from the repository root.
@@ -11,6 +19,8 @@ docker compose up --build -d --wait
 ```
 
 Open [Decision Lab](http://localhost:3000/lab). Select **Standard purchase** or **Quotation mismatch**, run it, and open a source node to see the exact excerpt. Visit **Audit ledger → Verify ledger**. The default verifier is deterministic and uses no API key. Only port 3000 is published, bound to localhost. Compose stores the ledger and intelligence data in separate volumes.
+
+For the AI-05 walkthrough, open the **Evidence graph** on a quotation mismatch and inspect the quotation and purchase order nodes. Record a different synthetic reviewed verdict and open **Error attribution**. The inspector shows the sealed verdict, reported outcome and the policy findings that determined the verdict, with links back to source evidence. A verdict mismatch alone leaves the underlying cause undetermined.
 
 ```sh
 docker compose down
@@ -75,13 +85,14 @@ Keyword retrieval is the default. To enable optional semantic reranking in a nat
 | API acceptance | `python scripts/smoke.py` with the development dependencies installed |
 | Tamper acceptance | Add `--disposable-core-db PATH` only for a disposable core instance |
 | Browser acceptance | With services running, run `npx playwright install chromium` and `npm run test:e2e` in `apps/web` |
+| Reproduce the independent evidence evaluation | From the repository root, install `services/intelligence/requirements-real-benchmark.txt`, then run `python benchmark/real_claim_eval.py --cache var/real-evidence`. First run downloads the CC BY-NC 4.0 development data and pinned quantized DeBERTa model. The model variant requires an AVX2 CPU |
 | Generate TrustBench | `python benchmark/generate_dataset.py` |
 | Evaluate held-out cases | With fresh service databases, run `python benchmark/evaluate.py` using the intelligence virtualenv |
 | Live LLM comparison | Keep the backend in deterministic mode. Configure provider credentials in the evaluation process only and use `--live-per-category 3` to cap each live baseline at 18 calls. The report includes the same subset for VeriChain. Use `--output` to save a distinct run |
 
 - [Architecture](ARCHITECTURE.md), [API contracts](API_REFERENCE.md), [threat model](THREAT_MODEL.md)
 - [Research and repository review](RESEARCH.md), [implementation plan](IMPLEMENTATION_PLAN.md), [contributions](HACKATHON_CONTRIBUTIONS.md), [third-party notices](THIRD_PARTY_NOTICES.md)
-- [Dataset card](DATASET_CARD.md), [measured comparison](benchmark/results/COMPARISON.md), [machine-readable metrics](benchmark/results/summary.json), [acceptance log](benchmark/results/smoke.json)
+- [Dataset card](DATASET_CARD.md), [real-evidence comparison](benchmark/results/REAL_EVIDENCE.md), [case predictions](benchmark/results/real-evidence-predictions.jsonl), [historical synthetic regression](benchmark/results/COMPARISON.md), [acceptance log](benchmark/results/smoke.json)
 - [Three-minute demo](DEMO_SCRIPT.md), [changelog](CHANGELOG.md)
 
 The prototype assumes a trusted local operator. User authentication, authenticated source documents and independently archived checkpoints are deployment requirements. Use synthetic examples when showing it to evaluators.

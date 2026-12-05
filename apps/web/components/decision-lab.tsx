@@ -28,6 +28,8 @@ import {
   filterGraph,
   post,
   type Decision,
+  type Finding,
+  type Graph,
   type GraphNode,
   type Outcome,
   type Scenario,
@@ -106,7 +108,11 @@ function GraphView({
     },
   }));
   return (
-    <section className="panel graph-panel" aria-label="Evidence graph">
+    <section
+      id="decision-evidence-graph"
+      className="panel graph-panel"
+      aria-label="Evidence graph"
+    >
       <div className="panel-head">
         <span>
           <GitBranch size={18} /> Evidence graph
@@ -252,6 +258,103 @@ function OutcomeForm({ decision }: { decision: Decision }) {
   );
 }
 
+function FindingList({
+  findings,
+  graph,
+  select,
+}: {
+  findings: Finding[];
+  graph: Graph;
+  select: (id: string) => void;
+}) {
+  const sources = new Map(graph.nodes.map((node) => [node.id, node.source]));
+  return (
+    <ul className="findings">
+      {findings.map((finding, index) => (
+        <li key={index}>
+          <b>{finding.code.replaceAll("_", " ").toLowerCase()}</b>
+          <p>{finding.message}</p>
+          <div className="wrap">
+            {[...new Set(finding.evidence_ids)].map((id) => {
+              const source = sources.get(id);
+              if (!source) return null;
+              return (
+                <button
+                  key={id}
+                  className="compact-link min-w-0 max-w-full"
+                  aria-label={`Inspect ${source.filename} evidence`}
+                  onClick={() => {
+                    select(id);
+                    document
+                      .getElementById("decision-source-evidence")
+                      ?.focus();
+                  }}
+                >
+                  <span className="truncate">{source.filename}</span>
+                  <ArrowUpRight className="shrink-0" size={12} />
+                </button>
+              );
+            })}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Attribution({
+  decision,
+  select,
+}: {
+  decision: Decision;
+  select: (id: string) => void;
+}) {
+  const attribution = decision.outcome_attribution;
+  const reviewed = decision.outcome?.observed_decision;
+  return (
+    <section
+      className="inspector-section"
+      aria-labelledby="decision-attribution"
+      aria-live="polite"
+    >
+      <h3 id="decision-attribution">Error attribution</h3>
+      {attribution ? (
+        <>
+          <p>
+            The sealed receipt says{" "}
+            <strong>{attribution.recorded_decision}</strong>. The reviewer
+            reported <strong>{attribution.reviewed_decision}</strong>.
+          </p>
+          {attribution.determining_findings.length ? (
+            <>
+              <p>Findings that determined the sealed verdict</p>
+              <FindingList
+                findings={attribution.determining_findings}
+                graph={decision.graph}
+                select={select}
+              />
+            </>
+          ) : (
+            <p>All mandatory checks passed at decision time.</p>
+          )}
+          <p>
+            The cause of the disagreement remains undetermined. Review reference{" "}
+            {decision.outcome?.verification_reference}.
+          </p>
+        </>
+      ) : (
+        <p>
+          {reviewed === decision.receipt.decision
+            ? "The reviewed outcome matches the sealed receipt."
+            : reviewed
+              ? "The receipt and reviewed outcome disagree. Attribution details are unavailable."
+              : "Record a reviewed outcome to compare it with the sealed receipt."}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function Inspector({
   decision,
   node,
@@ -273,6 +376,7 @@ function Inspector({
           <Badge verdict={decision.receipt.decision} />
           {decision.synthetic && <span className="pill">Synthetic</span>}
         </div>
+        <Attribution decision={decision} select={select} />
         <div className="confidence">
           <div>
             <span>Evidence reliability</span>
@@ -302,30 +406,23 @@ function Inspector({
         <section className="inspector-section">
           <h3>Policy findings</h3>
           {decision.receipt.findings.length ? (
-            <ul className="findings">
-              {decision.receipt.findings.map((finding, index) => (
-                <li key={index}>
-                  <b>{finding.code.replaceAll("_", " ").toLowerCase()}</b>
-                  <p>{finding.message}</p>
-                  {finding.evidence_ids.some((id) =>
-                    decision.graph.nodes.some((item) => item.id === id),
-                  ) && (
-                    <button
-                      className="compact-link"
-                      onClick={() => select(finding.evidence_ids[0])}
-                    >
-                      Inspect evidence <ArrowUpRight size={12} />
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <FindingList
+              findings={decision.receipt.findings}
+              graph={decision.graph}
+              select={select}
+            />
           ) : (
             <p className="muted">All mandatory policy checks passed.</p>
           )}
         </section>
-        <section className="inspector-section source-panel" aria-live="polite">
-          <h3>Source evidence</h3>
+        <section
+          id="decision-source-evidence"
+          className="inspector-section source-panel"
+          aria-labelledby="decision-source-heading"
+          aria-live="polite"
+          tabIndex={-1}
+        >
+          <h3 id="decision-source-heading">Source evidence</h3>
           {node?.source ? (
             <>
               <div className="source-title">
@@ -347,10 +444,13 @@ function Inspector({
                 : "Select a source node to see its exact excerpt."}
             </p>
           )}
+          <a className="compact-link" href="#decision-evidence-graph">
+            Open evidence graph <GitBranch size={12} />
+          </a>
         </section>
         {decision.attribution.length > 0 && (
           <section className="inspector-section">
-            <h3>Error attribution</h3>
+            <h3>Finding categories</h3>
             <div className="wrap">
               {decision.attribution.map((cause) => (
                 <span className="pill" key={cause}>

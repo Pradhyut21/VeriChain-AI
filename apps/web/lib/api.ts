@@ -36,6 +36,12 @@ export type Outcome = {
   verification_reference: string;
   ledger_sequence: number;
 };
+export type OutcomeAttribution = {
+  recorded_decision: Verdict;
+  reviewed_decision: Verdict;
+  determining_findings: Finding[];
+  disagreement_cause: "undetermined";
+};
 export type DecisionSummary = {
   id: string;
   reference: string;
@@ -68,6 +74,7 @@ export type Decision = DecisionSummary & {
   graph: Graph;
   trace: { stage: string; duration_ms: number; summary: string }[];
   attribution: string[];
+  outcome_attribution?: OutcomeAttribution | null;
   tokens: { input: number | null; output: number | null };
   contradictions: {
     attribute: string;
@@ -130,6 +137,40 @@ export type Benchmark = {
   split?: string;
   systems: BenchSystem[];
   limitations?: string[];
+  safety_regression?: {
+    unsafe_approvals: number;
+    non_approval_cases: number;
+    tamper_detected: boolean;
+  } | null;
+  real_evidence?: {
+    dataset: string;
+    dataset_url: string;
+    scored_rows: number;
+    dataset_rows: number;
+    same_model: string;
+    systems: {
+      id: string;
+      label: string;
+      cases: number;
+      correct: number;
+      macro_f1: number;
+      false_supports: number;
+      non_supported_cases: number;
+      resolved_cases: number;
+      support_recall: number;
+    }[];
+    challenge_panel: {
+      scored: number;
+      gate_mismatches: number;
+      rows: {
+        case_index: number;
+        challenge: string;
+        gold?: string;
+        evidence_gate?: string;
+      }[];
+    };
+    limitations: string[];
+  } | null;
 };
 
 export async function api<T>(

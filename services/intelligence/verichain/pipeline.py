@@ -255,6 +255,26 @@ def reliability(receipt, prepared, observations):
     }
 
 
+def outcome_attribution(entry):
+    """Explain the original verdict when a reviewed outcome disagrees with it."""
+    outcome = entry["outcome"]
+    receipt = entry["receipt"]
+    if outcome is None or outcome["observed_decision"] == receipt["decision"]:
+        return None
+
+    return {
+        "recorded_decision": receipt["decision"],
+        "reviewed_decision": outcome["observed_decision"],
+        # The core chooses the highest disposition among its recorded findings.
+        "determining_findings": [
+            finding
+            for finding in receipt["findings"]
+            if finding["disposition"] == receipt["decision"]
+        ],
+        "disagreement_cause": "undetermined",
+    }
+
+
 def result_for(prepared, receipt, observations, policy_start):
     core = prepared["core"]
     return {

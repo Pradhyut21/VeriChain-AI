@@ -18,7 +18,7 @@ from pypdf.errors import PyPdfError
 
 from .contracts import CoreReceipt, DecisionRequest, Outcome, Verdict
 from .documents import MAX_UPLOAD, extract
-from .pipeline import prepare, result_for
+from .pipeline import outcome_attribution, prepare, result_for
 from .providers import Provider
 from .scenarios import SCENARIOS, demo_files
 from .storage import Store, serialize
@@ -234,7 +234,8 @@ def create_app(store_path=None, core_url=None, transport=None):
 
     @app.get("/api/v1/decisions/{id}")
     async def get_decision(id: UUID):
-        return await get(id)
+        entry = await get(id)
+        return {**entry, "outcome_attribution": outcome_attribution(entry)}
 
     @app.get("/api/v1/decisions/{id}/graph")
     async def get_graph(id: UUID):
@@ -267,9 +268,34 @@ def create_app(store_path=None, core_url=None, transport=None):
     @app.get("/api/v1/benchmarks")
     async def benchmarks():
         path = Path(os.getenv("VC_BENCHMARK", str(ROOT / "benchmark/results/summary.json")))
-        if not path.is_file():
-            return {"status": "not_run", "systems": []}
-        return await run_in_threadpool(lambda: json.loads(path.read_text(encoding="utf-8")))
+
+        def read_benchmarks():
+            def read(asset, fallback):
+                return (
+                    json.loads(asset.read_text(encoding="utf-8")) if asset.is_file() else fallback
+                )
+
+            regression = read(path, {"status": "not_run", "systems": []})
+            real = read(path.with_name("real-evidence-summary.json"), None)
+            smoke = read(path.with_name("smoke.json"), {})
+            regression_system = next(
+                (system for system in regression["systems"] if system["id"] == "C"), None
+            )
+            safety = None
+            if regression.get("synthetic") and regression_system:
+                matrix = regression_system["confusion_matrix"]
+                non_approval = [row for verdict, row in matrix.items() if verdict != "APPROVE"]
+                safety = {
+                    "unsafe_approvals": sum(row["APPROVE"] for row in non_approval),
+                    "non_approval_cases": sum(sum(row.values()) for row in non_approval),
+                    "tamper_detected": any(
+                        item["scenario"] == "audit_tampering" and item["valid"] is False
+                        for item in smoke.get("passed", [])
+                    ),
+                }
+            return {**regression, "safety_regression": safety, "real_evidence": real}
+
+        return await run_in_threadpool(read_benchmarks)
 
     @app.get("/api/v1/ledger/events")
     async def events(before: int | None = Query(None, gt=0), limit: int = Query(50, ge=1, le=100)):

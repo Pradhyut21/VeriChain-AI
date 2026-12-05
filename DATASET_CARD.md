@@ -1,5 +1,13 @@
 # VeriChain TrustBench dataset card
 
+## Independent real-evidence evaluation
+
+Schlichtkrull, Guo and Vlachos collected AVeriTeC claims from real fact-checking work and published source-linked evidence and independent annotations. This run pins the authors' development split at a specific revision and uses only their extractive source excerpts, with same-publisher fact-check sources filtered out. It scored 310 of 500 rows. The release includes attributed results, row indices and original review notes. The source corpus is fetched for local noncommercial evaluation under CC BY-NC 4.0. [AVeriTeC dataset](https://fever.ai/dataset/averitec.html) · [Primary paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html)
+
+The case review panel selects 24 real claims with no rewritten or induced examples. Published labels and model predictions are joined after input selection. The scored rows skew toward refuted claims and the filtered excerpts can omit decisive context. The model measures claim verification given excerpts, and the four-way comparison is separate from the locally configured Rust purchase policy. [Real case results and limitations](benchmark/results/REAL_EVIDENCE.md)
+
+## Historical synthetic procurement regression
+
 **Purpose.** Test the complete synthetic procurement workflow against explicit policy and evidence conditions. Vendors and documents are fictional. The dataset includes no personal data or real purchasing records.
 
 ## Composition
