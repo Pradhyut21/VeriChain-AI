@@ -90,6 +90,43 @@ fn approves_complete_and_blocks_mandatory_violations() {
 }
 
 #[test]
+fn date_validation_preserves_idempotent_recovery() {
+    let (_db, core, mut req) = setup();
+    req.synthetic = false;
+    assert_eq!(
+        evaluate_transaction(&core, req.clone()).unwrap_err().1,
+        "decision_date_expired"
+    );
+    let fingerprint = ledger::digest(ledger::encode(&req).unwrap().as_bytes());
+    let receipt = Receipt {
+        id: req.decision_id.clone(),
+        decision: Verdict::Review,
+        policy_version: core.policy.version.clone(),
+        policy_hash: core.policy_hash.clone(),
+        findings: vec![],
+        ledger_sequence: 1,
+        ledger_hash: "b".repeat(64),
+    };
+    core.connect()
+        .unwrap()
+        .execute(
+            "INSERT INTO receipts VALUES (?1,?2,?3,?4,?5)",
+            params![
+                req.decision_id,
+                "po-001",
+                false,
+                fingerprint,
+                ledger::encode(&receipt).unwrap()
+            ],
+        )
+        .unwrap();
+    assert_eq!(
+        evaluate_transaction(&core, req).unwrap().ledger_hash,
+        receipt.ledger_hash
+    );
+}
+
+#[test]
 fn requires_review_for_missing_approval_and_conflict() {
     let (_db, core, mut req) = setup();
     req.evidence
@@ -159,6 +196,8 @@ fn detects_altered_missing_and_reordered_events_and_invalid_checkpoints() {
         "DELETE FROM events WHERE sequence=1",
         "UPDATE events SET sequence=99 WHERE sequence=1",
         "DELETE FROM events WHERE sequence=2",
+        "UPDATE receipts SET body='{}' WHERE id='test-1'",
+        "DELETE FROM receipts WHERE id='test-1'",
     ] {
         let (_db, core, mut req) = setup();
         evaluate_transaction(&core, req.clone()).unwrap();

@@ -1,7 +1,7 @@
 use chrono::{SecondsFormat, Utc};
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 pub const GENESIS: &str = "0000000000000000000000000000000000000000000000000000000000000000";
@@ -126,12 +126,46 @@ pub fn read_event(row: &rusqlite::Row<'_>) -> rusqlite::Result<Event> {
     })
 }
 
+fn receipt_matches(
+    statement: &mut rusqlite::Statement<'_>,
+    event: &Event,
+) -> rusqlite::Result<bool> {
+    let stored = statement
+        .query_row([&event.reference], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, bool>(1)?,
+                row.get::<_, String>(2)?,
+            ))
+        })
+        .optional()?;
+    let Some((fingerprint, synthetic, body)) = stored else {
+        return Ok(false);
+    };
+    let canonical_receipt = json!({
+        "id": event.reference,
+        "decision": event.payload["decision"],
+        "policy_version": event.payload["policy_version"],
+        "policy_hash": event.payload["policy_hash"],
+        "findings": event.payload["findings"],
+        "ledger_sequence": event.sequence,
+        "ledger_hash": event.hash,
+    });
+    Ok(
+        event.payload["request_hash"].as_str() == Some(fingerprint.as_str())
+            && event.payload["synthetic"].as_bool() == Some(synthetic)
+            && serde_json::from_str::<Value>(&body).is_ok_and(|value| value == canonical_receipt),
+    )
+}
+
 pub fn verify(
     connection: &mut Connection,
     checkpoint: Option<Checkpoint>,
 ) -> rusqlite::Result<Verification> {
     let transaction = connection.transaction_with_behavior(TransactionBehavior::Deferred)?;
     let mut statement = transaction.prepare("SELECT * FROM events ORDER BY sequence")?;
+    let mut receipts =
+        transaction.prepare("SELECT fingerprint, synthetic, body FROM receipts WHERE id=?1")?;
     let rows = statement.query_map([], read_event)?;
     let mut head = Checkpoint {
         sequence: 0,
@@ -141,6 +175,7 @@ pub fn verify(
         .as_ref()
         .is_none_or(|pin| pin.sequence == 0 && pin.hash == GENESIS);
     let mut failure = None;
+    let mut checked_receipts = 0_i64;
     for row in rows {
         let Ok(event) = row else {
             failure = Some("Invalid stored event".into());
@@ -156,6 +191,16 @@ pub fn verify(
             ));
             break;
         }
+        if event.kind == "decision" {
+            if !receipt_matches(&mut receipts, &event)? {
+                failure = Some(format!(
+                    "Decision receipt does not match event {}",
+                    event.sequence
+                ));
+                break;
+            }
+            checked_receipts += 1;
+        }
         head = Checkpoint {
             sequence: event.sequence,
             hash: event.hash,
@@ -169,6 +214,13 @@ pub fn verify(
     }
     if failure.is_none() && !matched {
         failure = Some("Trusted checkpoint is missing or mismatched".into());
+    }
+    if failure.is_none() {
+        let receipt_count: i64 =
+            transaction.query_row("SELECT count(*) FROM receipts", [], |row| row.get(0))?;
+        if receipt_count != checked_receipts {
+            failure = Some("A stored receipt has no matching decision event".into());
+        }
     }
     Ok(Verification {
         valid: failure.is_none(),

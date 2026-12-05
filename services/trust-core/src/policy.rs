@@ -105,7 +105,6 @@ impl Request {
                     && e.amount_minor
                         .is_none_or(|v| (1..=1_000_000_000_000).contains(&v))
             })
-            && (self.synthetic || self.as_of == chrono::Utc::now().date_naive())
     }
 }
 

@@ -47,6 +47,13 @@ async def core_call(app, method, route, **kwargs):
             raise Problem(
                 409, "core_conflict", "The audit operation conflicts with an existing receipt"
             )
+        if (
+            reply.status_code == 422
+            and reply.json().get("error", {}).get("code") == "decision_date_expired"
+        ):
+            raise Problem(
+                422, "decision_date_expired", "Start a new decision for the current UTC date"
+            )
         reply.raise_for_status()
         return reply.json()
     except (httpx.HTTPError, ValueError) as exc:

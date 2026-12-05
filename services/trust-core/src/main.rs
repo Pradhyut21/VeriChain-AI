@@ -147,6 +147,13 @@ fn evaluate_transaction(core: &Core, request: Request) -> Result<Receipt, Error>
         }
         return serde_json::from_str(&receipt).map_err(|_| Error::storage());
     }
+    if !request.synthetic && request.as_of != chrono::Utc::now().date_naive() {
+        return Err(Error(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "decision_date_expired",
+            "Start a new evaluation for the current UTC date",
+        ));
+    }
     let reference = policy::normalize(&request.request_reference);
     let duplicate: bool = transaction
         .query_row(
