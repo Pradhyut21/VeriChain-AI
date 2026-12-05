@@ -61,6 +61,7 @@ def test_scenario_idempotency_graph_and_outcome(tmp_path):
         assert result.status_code == 201
         result = result.json()
         assert result["receipt"]["decision"] == "APPROVE"
+        assert result["evidence_conflict"]["state"] == "NO_CONFLICT_RECORDED"
         assert result["id"] == key
         assert client.post("/api/v1/scenarios/clean/run", headers=headers).json() == result
         assert client.post("/api/v1/scenarios/conflict/run", headers=headers).status_code == 409
@@ -87,6 +88,12 @@ def test_disagreement_links_receipt_findings_to_sources_and_preserves_the_receip
     with TestClient(app) as client:
         result = client.post("/api/v1/scenarios/conflict/run").json()
         detail = f"/api/v1/decisions/{result['id']}"
+        assert result["receipt"]["decision"] == "REVIEW"
+        assert result["evidence_conflict"] == {
+            "state": "CONFLICTING",
+            "finding_codes": ["EVIDENCE_CONFLICT"],
+            "evidence_ids": sorted(result["receipt"]["findings"][0]["evidence_ids"]),
+        }
         assert client.get(detail).json()["outcome_attribution"] is None
         payload = {
             "observed_decision": "BLOCK",
@@ -98,6 +105,7 @@ def test_disagreement_links_receipt_findings_to_sources_and_preserves_the_receip
         assert feedback.status_code == 200
         recorded = client.get(detail).json()
         assert recorded["receipt"] == result["receipt"]
+        assert recorded["evidence_conflict"] == result["evidence_conflict"]
         assert recorded["outcome"]["ledger_sequence"] == 2
         assert recorded["outcome_attribution"] == {
             "recorded_decision": "REVIEW",

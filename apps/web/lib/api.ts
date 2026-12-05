@@ -75,6 +75,11 @@ export type Decision = DecisionSummary & {
   trace: { stage: string; duration_ms: number; summary: string }[];
   attribution: string[];
   outcome_attribution?: OutcomeAttribution | null;
+  evidence_conflict?: {
+    state: "CONFLICTING" | "NO_CONFLICT_RECORDED";
+    finding_codes: string[];
+    evidence_ids: string[];
+  };
   tokens: { input: number | null; output: number | null };
   contradictions: {
     attribute: string;
@@ -158,6 +163,14 @@ export type Benchmark = {
       non_supported_cases: number;
       resolved_cases: number;
       support_recall: number;
+      true_supports?: number;
+      supported_cases?: number;
+      review_cases?: number;
+      false_support_wilson_95?: [number, number] | null;
+    }[];
+    false_support_comparisons?: {
+      baseline_id: string;
+      exact_mcnemar_p: number;
     }[];
     challenge_panel: {
       scored: number;

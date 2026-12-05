@@ -340,6 +340,9 @@ function TrustBench() {
   });
   const real = report.data?.real_evidence;
   const safety = report.data?.safety_regression;
+  const paired = real?.false_support_comparisons?.find(
+    (comparison) => comparison.baseline_id === "strongest_nli",
+  );
   return (
     <>
       <Heading
@@ -386,15 +389,65 @@ function TrustBench() {
               </span>
             </div>
             <div className="table-scroll">
+              <table aria-label="Claim verification and review workload">
+                <thead>
+                  <tr>
+                    <th>System</th>
+                    <th>Incorrect support</th>
+                    <th>95% interval</th>
+                    <th>Correct support</th>
+                    <th>Sent to review</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {real.systems.map((system) => (
+                    <tr key={system.id}>
+                      <td>{system.label}</td>
+                      <td>
+                        {system.false_supports}/{system.non_supported_cases}
+                      </td>
+                      <td>
+                        {system.false_support_wilson_95
+                          ?.map((value) => `${(100 * value).toFixed(2)}%`)
+                          .join("–") ?? "—"}
+                      </td>
+                      <td>
+                        {system.true_supports != null
+                          ? `${system.true_supports}/${system.supported_cases} (${percent(system.support_recall)})`
+                          : percent(system.support_recall)}
+                      </td>
+                      <td>
+                        {system.review_cases != null
+                          ? `${system.review_cases}/${system.cases} (${percent(system.review_cases / system.cases)})`
+                          : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted small" style={{ padding: "0.85rem" }}>
+              The scored task uses published extractive evidence. Only Supported
+              maps to automatic support.{" "}
+              {paired &&
+                `The paired comparison yielded p = ${paired.exact_mcnemar_p.toFixed(2)} against the strongest-signal baseline. `}
+              <a className="compact-link" href={real.dataset_url}>
+                Dataset and methods
+              </a>
+            </p>
+          </section>
+          <details className="panel">
+            <summary className="panel-head">
+              Four-way verdict diagnostics
+            </summary>
+            <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
                     <th>System</th>
-                    <th>Correct</th>
+                    <th>Correct verdicts</th>
                     <th>Macro F1</th>
-                    <th>Incorrect support</th>
-                    <th>Resolved</th>
-                    <th>Support recall</th>
+                    <th>Resolved verdicts</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -406,25 +459,14 @@ function TrustBench() {
                       </td>
                       <td>{system.macro_f1.toFixed(3)}</td>
                       <td>
-                        {system.false_supports}/{system.non_supported_cases}
-                      </td>
-                      <td>
                         {system.resolved_cases}/{system.cases}
                       </td>
-                      <td>{percent(system.support_recall)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="muted small" style={{ padding: "0.85rem" }}>
-              Same local NLI model across systems. This measures claim
-              verification given published extractive evidence.{" "}
-              <a className="compact-link" href={real.dataset_url}>
-                Dataset and methods
-              </a>
-            </p>
-          </section>
+          </details>
           <details className="panel">
             <summary className="panel-head">
               Curated challenge cases · {real.challenge_panel.gate_mismatches}/
@@ -435,7 +477,7 @@ function TrustBench() {
                 <thead>
                   <tr>
                     <th>Dataset row</th>
-                    <th>Challenge</th>
+                    <th>Author commentary</th>
                     <th>Publisher verdict</th>
                     <th>Gate verdict</th>
                   </tr>

@@ -5,10 +5,17 @@ Procurement decision assurance for SpectoV National Hackathon 2026, challenge **
 ## Evaluation results
 
 - **Procurement safety checks.** The prototype approved **0 of 164** cases that were labelled REVIEW or BLOCK, and audit verification detected an altered ledger record in a separate acceptance test. Project authors wrote the synthetic generator and the procurement rules. The historical 252/252 verdict match measures agreement with those fixtures. It does not estimate real-world accuracy. [Acceptance log](benchmark/results/smoke.json) · [Historical regression output](benchmark/results/summary.json)
-- **Independent real evidence.** AVeriTeC supplied the real claims, web-source extracts, and independent verdict labels. We scored 310 of 500 development rows with usable extractive evidence. The optional evidence gate produced **2 incorrect support calls out of 232 non-supported claims**, versus **4 of 232** for the strongest-signal baseline using the same model and passages. The gate resolved fewer claims (115 vs. 138), matched fewer verdicts (110 vs. 119), and recovered only 11.5% of supported claims. [Evaluation and predictions](benchmark/results/REAL_EVIDENCE.md)
-- **Difficult real cases.** We hand-selected 24 unchanged published cases before scoring. The gate disagreed with the publisher on **14 of 23** scored cases. One selected case was ineligible under the excerpt filter. Across the 310 scored rows, the gate recovered **0 of 26** mixed-evidence labels. Case 406 illustrates the limits of single-excerpt reasoning. The retained text showed a vehicle handover and omitted the count needed to verify the procurement claim. [Cases and failure notes](benchmark/results/REAL_EVIDENCE.md)
+- **Independent real evidence.** The binary evidence gate supported **9 of 78** publisher-supported claims (11.5%), incorrectly supported **2 of 232** other claims (0.86%, 95% Wilson interval 0.24%–3.09%), and routed **299 of 310** cases to review (96.5%). The same-model strongest-signal baseline also supported 9 of 78, incorrectly supported 4 of 232 (1.72%, 95% Wilson interval 0.67%–4.35%), and routed 297 of 310 to review. The paired difference in incorrect supports is inconclusive (exact McNemar p = 0.50). [Operational metrics and paired comparison](benchmark/results/REAL_EVIDENCE.md)
+- **Four-way diagnostic.** Always predicting the in-sample majority class, Refuted, matched **185 of 310** verdicts. The strongest-signal baseline matched 119, and the gate matched 110. The gate recovered **0 of 26** publisher-labelled mixed-evidence cases. It should be judged as a conservative review gate, with mixed-evidence detection an open limitation on this benchmark. [Four-way diagnostic](benchmark/results/REAL_EVIDENCE.md)
+- **Difficult real cases.** The hand-selected panel contains 24 unchanged public claims and illustrates failure modes. Its 14 disagreements on 23 eligible rows are descriptive for that panel. Review-focus notes are project-author commentary. The publisher labels provide the reference verdicts. [Cases and failure notes](benchmark/results/REAL_EVIDENCE.md)
 
-The external run tests claim verification given published excerpts. Real procurement approvals, full web retrieval, and source authenticity still require independent evaluation.
+The external run tests claim verification given published excerpts on 310 of 500 development rows. The binary policy maps model output `Supported` to auto-support and the other outcomes to review. It routed 25 of the 26 publisher-labelled mixed-evidence claims to a reviewer, including rows 18, 47 and 370 in the case panel. It missed the mixed-evidence label on every case and incorrectly auto-supported one. No thresholds were tuned on the development rows. Real procurement approvals, full web retrieval, and source authenticity still require independent evaluation.
+
+## AI tools, data and libraries
+
+- **Development:** OpenAI Codex assisted with implementation, evaluation, documentation, and presentation materials.
+- **Runtime:** Next.js, React Flow and TanStack Query for the reviewer workspace. Python, FastAPI and Pydantic for evidence processing. Rust and Axum for policy. SQLite and SHA-256 for receipts and audit events. Gemini, Groq and FAISS are optional configurations. The recorded procurement checks used deterministic local rules.
+- **Evaluation:** The project authored the synthetic procurement fixtures and labels. Independent AVeriTeC claims and publisher annotations came from Michael Schlichtkrull, Zhijiang Guo and Andreas Vlachos under CC BY-NC 4.0. We filtered the published development split, scored extractive evidence with pretrained DeBERTa v3 xsmall via ONNX Runtime, and added predictions and original case notes. The repository does not contain the source corpus, source excerpts, or model weights. [Dataset and paper](https://fever.ai/dataset/averitec.html) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Run locally with Docker Compose
 
@@ -20,7 +27,7 @@ docker compose up --build -d --wait
 
 Open [Decision Lab](http://localhost:3000/lab). Select **Standard purchase** or **Quotation mismatch**, run it, and open a source node to see the exact excerpt. Visit **Audit ledger → Verify ledger**. The default verifier is deterministic and uses no API key. Only port 3000 is published, bound to localhost. Compose stores the ledger and intelligence data in separate volumes.
 
-For the AI-05 walkthrough, open the **Evidence graph** on a quotation mismatch and inspect the quotation and purchase order nodes. Record a different synthetic reviewed verdict and open **Error attribution**. The inspector shows the sealed verdict, reported outcome and the policy findings that determined the verdict, with links back to source evidence. A verdict mismatch alone leaves the underlying cause undetermined.
+For the AI-05 walkthrough, run **Quotation mismatch**. The inspector shows **Conflicting evidence** and **Routed to review**. Open the evidence graph and inspect the quotation and purchase order nodes. Record a different synthetic reviewed verdict and open **Error attribution**. The inspector shows the sealed verdict, reported outcome and the policy findings that determined the verdict, with links back to source evidence. A verdict mismatch alone leaves the underlying cause undetermined.
 
 ```sh
 docker compose down
@@ -93,6 +100,6 @@ Keyword retrieval is the default. To enable optional semantic reranking in a nat
 - [Architecture](ARCHITECTURE.md), [API contracts](API_REFERENCE.md), [threat model](THREAT_MODEL.md)
 - [Research and repository review](RESEARCH.md), [implementation plan](IMPLEMENTATION_PLAN.md), [contributions](HACKATHON_CONTRIBUTIONS.md), [third-party notices](THIRD_PARTY_NOTICES.md)
 - [Dataset card](DATASET_CARD.md), [real-evidence comparison](benchmark/results/REAL_EVIDENCE.md), [case predictions](benchmark/results/real-evidence-predictions.jsonl), [historical synthetic regression](benchmark/results/COMPARISON.md), [acceptance log](benchmark/results/smoke.json)
-- [Three-minute demo](DEMO_SCRIPT.md), [changelog](CHANGELOG.md)
+- [Three-minute demo](DEMO_SCRIPT.md), [submission form draft](SUBMISSION.md), [changelog](CHANGELOG.md)
 
 The prototype assumes a trusted local operator. User authentication, authenticated source documents and independently archived checkpoints are deployment requirements. Use synthetic examples when showing it to evaluators.

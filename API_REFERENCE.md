@@ -9,7 +9,7 @@ The local browser reaches FastAPI through the Next.js same-origin rewrite. FastA
 | POST `/api/v1/documents` | Multipart field `file`. Accepts PDF, JSON, CSV and TXT. Returns UUID, filename, SHA-256, ingestion timestamp, suspicious-text flag and record count |
 | POST `/api/v1/decisions` | Body below. Optional UUID `Idempotency-Key`. Returns the policy receipt, graph, reliability, cited excerpts, times, tokens and outcome if present |
 | GET `/api/v1/decisions` | `limit` 1–100, `offset`, optional verdict. Newest summaries first |
-| GET `/api/v1/decisions/{id}` | Full decision, sources, observable trace, and determining receipt findings when a recorded reviewed outcome disagrees |
+| GET `/api/v1/decisions/{id}` | Full decision, sources, observable trace, recorded evidence conflict state and determining receipt findings when a reviewed outcome disagrees |
 | GET `/api/v1/decisions/{id}/graph` | Typed graph nodes and labelled edges. A source node includes its original document locator and exact excerpt |
 | POST `/api/v1/decisions/{id}/outcome` | Records one reviewer-attested disposition. An identical retry returns the same ledger event |
 | GET `/api/v1/metrics` | Stored counts by verdict and feedback agreement for synthetic and reviewer-reported cohorts |

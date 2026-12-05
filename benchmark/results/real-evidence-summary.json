@@ -25,6 +25,23 @@
     "refute": 0.7,
     "opposition_review": 0.55
   },
+  "majority_label": "Refuted",
+  "false_support_comparisons": [
+    {
+      "baseline_id": "top1_nli",
+      "non_supported_cases": 232,
+      "gate_only_false_supports": 0,
+      "baseline_only_false_supports": 1,
+      "exact_mcnemar_p": 1.0
+    },
+    {
+      "baseline_id": "strongest_nli",
+      "non_supported_cases": 232,
+      "gate_only_false_supports": 0,
+      "baseline_only_false_supports": 2,
+      "exact_mcnemar_p": 0.5
+    }
+  ],
   "systems": [
     {
       "id": "top1_nli",
@@ -35,6 +52,14 @@
       "false_supports": 3,
       "non_supported_cases": 232,
       "false_support_rate": 0.01293103448275862,
+      "false_support_wilson_95": [
+        0.0044072865578661385,
+        0.03732184312910889
+      ],
+      "true_supports": 9,
+      "supported_cases": 78,
+      "auto_supported": 12,
+      "review_cases": 298,
       "insufficient_predictions": 205,
       "resolved_cases": 105,
       "support_recall": 0.11538461538461539,
@@ -100,6 +125,14 @@
       "false_supports": 4,
       "non_supported_cases": 232,
       "false_support_rate": 0.017241379310344827,
+      "false_support_wilson_95": [
+        0.0067247443953962135,
+        0.043484658480189654
+      ],
+      "true_supports": 9,
+      "supported_cases": 78,
+      "auto_supported": 13,
+      "review_cases": 297,
       "insufficient_predictions": 172,
       "resolved_cases": 138,
       "support_recall": 0.11538461538461539,
@@ -165,6 +198,14 @@
       "false_supports": 2,
       "non_supported_cases": 232,
       "false_support_rate": 0.008620689655172414,
+      "false_support_wilson_95": [
+        0.0023672963054105767,
+        0.030881560192953607
+      ],
+      "true_supports": 9,
+      "supported_cases": 78,
+      "auto_supported": 11,
+      "review_cases": 299,
       "insufficient_predictions": 195,
       "resolved_cases": 115,
       "support_recall": 0.11538461538461539,
@@ -220,6 +261,79 @@
           "Conflicting Evidence/Cherrypicking": 0
         }
       }
+    },
+    {
+      "id": "majority",
+      "label": "Majority class (always Refuted)",
+      "cases": 310,
+      "correct": 185,
+      "macro_f1": 0.18686868686868688,
+      "false_supports": 0,
+      "non_supported_cases": 232,
+      "false_support_rate": 0.0,
+      "false_support_wilson_95": [
+        0.0,
+        0.016288310121142503
+      ],
+      "true_supports": 0,
+      "supported_cases": 78,
+      "auto_supported": 0,
+      "review_cases": 310,
+      "insufficient_predictions": 0,
+      "resolved_cases": 310,
+      "support_recall": 0.0,
+      "by_label": {
+        "Supported": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 78
+        },
+        "Refuted": {
+          "precision": 0.5967741935483871,
+          "recall": 1.0,
+          "f1": 0.7474747474747475,
+          "support": 185
+        },
+        "Not Enough Evidence": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      },
+      "confusion_matrix": {
+        "Supported": {
+          "Supported": 0,
+          "Refuted": 78,
+          "Not Enough Evidence": 0,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Refuted": {
+          "Supported": 0,
+          "Refuted": 185,
+          "Not Enough Evidence": 0,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Not Enough Evidence": {
+          "Supported": 0,
+          "Refuted": 21,
+          "Not Enough Evidence": 0,
+          "Conflicting Evidence/Cherrypicking": 0
+        },
+        "Conflicting Evidence/Cherrypicking": {
+          "Supported": 0,
+          "Refuted": 26,
+          "Not Enough Evidence": 0,
+          "Conflicting Evidence/Cherrypicking": 0
+        }
+      }
     }
   ],
   "gate_pipeline_p95_ms": 432.133,
@@ -227,6 +341,7 @@
     "requested": 24,
     "scored": 23,
     "gate_mismatches": 14,
+    "purpose": "Hand-selected failure-mode examples. Review notes are author commentary.",
     "rows": [
       {
         "case_index": 18,
@@ -551,7 +666,8 @@
       {
         "case_index": 224,
         "challenge": "One source identifies the historical milestone and another reports a population count. They need a common year.",
-        "category": "cross_source_date"
+        "category": "cross_source_date",
+        "gold": "Supported"
       },
       {
         "case_index": 406,
@@ -671,8 +787,9 @@
   "limitations": [
     "Real published claims and independent labels. Only supplied extractive snippets are scored; this is not the official AVeriTeC end-to-end leaderboard task.",
     "Rows without an eligible excerpt are excluded. Abstractive summaries, boolean labels, questions, justifications and same-publisher fact-check sources are excluded from model input.",
-    "All systems use the same CPU NLI weights. The strongest-signal baseline scores the same top five excerpts as the gate. Both baselines have three outputs and cannot explicitly call mixed evidence.",
+    "The three NLI systems use the same CPU weights. The strongest-signal baseline scores the same top five excerpts as the gate. Neither NLI baseline can emit a mixed-evidence verdict.",
     "A single-passage contradiction can be irrelevant or narrowly scoped. A support prediction on a refuted, insufficient or mixed case is counted as incorrect support.",
-    "This audit measures an optional evidence-gate implementation. Rust procurement decisions are evaluated separately with local regression fixtures."
+    "This audit measures an optional evidence-gate implementation. Rust procurement decisions are evaluated separately with local regression fixtures.",
+    "The scored rows are a filtered subset of a public development split. Their Wilson intervals are descriptive. Thresholds were unchanged in this reporting update."
   ]
 }

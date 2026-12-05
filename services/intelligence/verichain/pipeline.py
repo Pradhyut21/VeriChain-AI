@@ -255,6 +255,20 @@ def reliability(receipt, prepared, observations):
     }
 
 
+def evidence_conflict(entry):
+    """Expose the recorded conflict state without re-evaluating a sealed receipt."""
+    findings = [
+        finding
+        for finding in entry["receipt"]["findings"]
+        if finding["code"] in {"EVIDENCE_CONFLICT", "VERIFIER_CONTRADICTION"}
+    ]
+    return {
+        "state": "CONFLICTING" if findings else "NO_CONFLICT_RECORDED",
+        "finding_codes": sorted({finding["code"] for finding in findings}),
+        "evidence_ids": sorted({id_ for finding in findings for id_ in finding["evidence_ids"]}),
+    }
+
+
 def outcome_attribution(entry):
     """Explain the original verdict when a reviewed outcome disagrees with it."""
     outcome = entry["outcome"]

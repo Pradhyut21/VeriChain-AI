@@ -376,6 +376,22 @@ function Inspector({
           <Badge verdict={decision.receipt.decision} />
           {decision.synthetic && <span className="pill">Synthetic</span>}
         </div>
+        {decision.evidence_conflict?.state === "CONFLICTING" && (
+          <div className="callout">
+            <GitBranch size={16} />
+            <div>
+              <strong>Conflicting evidence</strong>
+              <p>
+                {decision.receipt.decision === "REVIEW"
+                  ? "Routed to review."
+                  : "The receipt records the policy disposition."}
+              </p>
+              <a className="compact-link" href="#decision-evidence-graph">
+                Inspect conflicting sources
+              </a>
+            </div>
+          </div>
+        )}
         <Attribution decision={decision} select={select} />
         <div className="confidence">
           <div>

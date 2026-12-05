@@ -4,14 +4,11 @@
 
 | Time | Screen | Narration |
 | --- | --- | --- |
-| 0:00–0:24 | VeriChain overview | “I'm K M Pradhyut. VeriChain AI addresses SNH-AI-05. When a quote and purchase order disagree, procurement teams need to see the conflict before approving spend. The system records the evidence, the rule applied, and the final decision.” |
-| 0:24–0:48 | Decision Lab | “FastAPI extracts and checks source evidence. Rust applies the configured policy and seals the receipt. The lab has a keyless verifier so the same scenarios can run offline.” |
-| 0:48–1:12 | Lab → Standard purchase | “A matching order, invoice, quotation and finance sign-off produce an approval. Here’s the policy version, the exact source excerpt and the receipt hash.” |
-| 1:12–1:45 | Lab → Quotation mismatch | “The quoted amount conflicts with the purchase order. Open the quotation and order nodes to compare them. Rust issues REVIEW, the case enters the queue, and the trace shows where verification found the error.” |
-| 1:45–2:03 | Lab → Budget breach, then Audit ledger | “A purchase above the configured cap is BLOCKED. Every decision is sealed. Verify the ledger from this screen. The acceptance test also altered one record in a disposable database and detected the mismatch.” |
-| 2:03–2:24 | Decision inspector → Record reviewed outcome → Error attribution | “I’ll record BLOCK for this synthetic REVIEW case. The inspector shows the disagreement and the evidence and rules behind the original verdict. An attested outcome adds a ledger event and informs future reliability scores. The reason for the disagreement still needs investigation.” |
-| 2:24–2:49 | TrustBench safety checks | “The local procurement suite made zero unsafe approvals across 164 author-generated cases. A separate tamper test detected an altered ledger record. These are regression checks scoped to the tested cases.” |
-| 2:49–3:00 | TrustBench real evidence | “On real AVeriTeC evidence, the gate made two incorrect support calls versus four for the same-model baseline. It also abstained more often and missed most supported claims.” |
+| 0:00–0:28 | Audit ledger → Verify ledger | “VeriChain AI records a receipt for each purchase verdict. Here the verifier checks sequence, hashes and receipt integrity. In the acceptance suite, altering an audit record made verification fail.” |
+| 0:28–0:47 | TrustBench safety checks | “We recorded zero unsafe approvals across 164 author-generated cases that should have been reviewed or blocked. Those cases test our configured procurement rules.” |
+| 0:47–1:25 | Lab → Quotation mismatch | “FastAPI extracts both amounts and keeps the source excerpts. Rust applies the policy and routes the conflicting purchase to review. Check the conflict state, then open the evidence graph to read the quotation and purchase order.” |
+| 1:25–2:19 | Decision inspector → Record reviewed outcome → Error attribution | “I’ll record BLOCK for this synthetic REVIEW case. The inspector links the original decision to the rules and documents that drove it. The reason for the disagreement is undetermined. The outcome becomes a new ledger event and enters the calibration cohort for future cases.” |
+| 2:19–3:00 | TrustBench → AVeriTeC | “On outside data, the gate reviewed 299 of 310 eligible claims and correctly supported only 9 of 78. The incorrect-support difference was inconclusive. A majority-class baseline wins on four-way accuracy. The gate missed every mixed-evidence label, so real-world conflict detection remains an open limitation.” |
 
 ## Official presentation order
 

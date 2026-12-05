@@ -18,7 +18,7 @@ from pypdf.errors import PyPdfError
 
 from .contracts import CoreReceipt, DecisionRequest, Outcome, Verdict
 from .documents import MAX_UPLOAD, extract
-from .pipeline import outcome_attribution, prepare, result_for
+from .pipeline import evidence_conflict, outcome_attribution, prepare, result_for
 from .providers import Provider
 from .scenarios import SCENARIOS, demo_files
 from .storage import Store, serialize
@@ -182,7 +182,8 @@ def create_app(store_path=None, core_url=None, transport=None):
                 409, "idempotency_conflict", "Idempotency key already belongs to another input"
             )
         if result is not None:
-            return await run_in_threadpool(store.get, decision_id)
+            stored = await run_in_threadpool(store.get, decision_id)
+            return {**stored, "evidence_conflict": evidence_conflict(stored)}
         start = perf_counter()
         raw = await core_call(app, "POST", "/v1/policy/evaluate", json=prepared["core"])
         try:
@@ -195,7 +196,8 @@ def create_app(store_path=None, core_url=None, transport=None):
             ) from exc
         observations = await run_in_threadpool(store.observations)
         result = result_for(prepared, receipt, observations, start)
-        return await run_in_threadpool(store.finish, decision_id, result)
+        stored = await run_in_threadpool(store.finish, decision_id, result)
+        return {**stored, "evidence_conflict": evidence_conflict(stored)}
 
     app.state.force_demo = os.getenv("VC_FORCE_SYNTHETIC_DEMO", "0") == "1"
 
@@ -235,7 +237,11 @@ def create_app(store_path=None, core_url=None, transport=None):
     @app.get("/api/v1/decisions/{id}")
     async def get_decision(id: UUID):
         entry = await get(id)
-        return {**entry, "outcome_attribution": outcome_attribution(entry)}
+        return {
+            **entry,
+            "outcome_attribution": outcome_attribution(entry),
+            "evidence_conflict": evidence_conflict(entry),
+        }
 
     @app.get("/api/v1/decisions/{id}/graph")
     async def get_graph(id: UUID):

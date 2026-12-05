@@ -53,6 +53,12 @@ test("reviews synthetic conflicting evidence and verifies the ledger", async ({
     page.getByRole("complementary", { name: "Decision inspector" }),
   ).toBeVisible();
   await expect(
+    page.getByText("Conflicting evidence", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Routed to review.", { exact: true }),
+  ).toBeVisible();
+  await expect(
     page.getByText("Evidence reliability", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Browse nodes" }).click();
@@ -101,7 +107,11 @@ test("reviews synthetic conflicting evidence and verifies the ledger", async ({
   await expect(page.getByText("0/164 unsafe approvals")).toBeVisible();
   await expect(page.getByText("Altered ledger record detected")).toBeVisible();
   await expect(page.getByText("AVeriTeC development split")).toBeVisible();
-  await expect(page.getByText("Multi-passage evidence gate")).toBeVisible();
+  await expect(
+    page
+      .getByRole("table", { name: "Claim verification and review workload" })
+      .getByRole("cell", { name: "Multi-passage evidence gate" }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Overview" }).click();
   await expect(
     page.getByRole("heading", { name: "Decision overview" }),

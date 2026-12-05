@@ -17,8 +17,10 @@ BENCHMARK = Path(__file__).resolve().parent
 sys.path.insert(0, str(BENCHMARK.parent / "services/intelligence"))
 
 from verichain.local_verification import (  # noqa: E402
+    CONFLICTING,
     INSUFFICIENT,
     LABELS,
+    REFUTED,
     SUPPORTED,
     LocalNLI,
     classify_strongest_excerpt,
@@ -38,6 +40,11 @@ MODEL_SHA256 = {
 }
 TOKEN = re.compile(r"\b[a-z0-9]+(?:[.,][0-9]+)*\b", re.ASCII)
 ARCHIVE = re.compile(r"^https?://web\.archive\.org/web/[^/]+/(https?://.+)$", re.IGNORECASE)
+MODEL_SYSTEMS = (
+    ("top1_nli", "BM25 top passage + NLI"),
+    ("strongest_nli", "Multi-passage strongest signal + NLI"),
+    ("evidence_gate", "Multi-passage evidence gate"),
+)
 
 
 def fetch(url: str, output: Path) -> bytes:
@@ -99,6 +106,40 @@ def rank_bm25(claim: str, candidates: list[tuple[str, str]]) -> list[tuple[str, 
     return [candidates[position] for _, position in sorted(scores, key=lambda x: (-x[0], x[1]))]
 
 
+def wilson_95(successes: int, total: int) -> tuple[float, float] | None:
+    if not total:
+        return None
+    z = 1.959963984540054
+    proportion = successes / total
+    denominator = 1 + z**2 / total
+    centre = (proportion + z**2 / (2 * total)) / denominator
+    half_width = z * math.sqrt(proportion * (1 - proportion) / total + z**2 / (4 * total**2))
+    half_width /= denominator
+    return max(0.0, centre - half_width), min(1.0, centre + half_width)
+
+
+def compare_false_supports(rows: list[dict], baseline: str) -> dict:
+    """Exact two-sided McNemar test on paired support decisions for non-supported claims."""
+    gate_only = baseline_only = total = 0
+    for item in rows:
+        if item["gold"] == SUPPORTED:
+            continue
+        total += 1
+        gate_supports = item["evidence_gate"] == SUPPORTED
+        baseline_supports = item[baseline] == SUPPORTED
+        gate_only += gate_supports and not baseline_supports
+        baseline_only += baseline_supports and not gate_supports
+    discordant = gate_only + baseline_only
+    tail = sum(math.comb(discordant, i) for i in range(min(gate_only, baseline_only) + 1))
+    return {
+        "baseline_id": baseline,
+        "non_supported_cases": total,
+        "gate_only_false_supports": gate_only,
+        "baseline_only_false_supports": baseline_only,
+        "exact_mcnemar_p": min(1.0, 2 * tail / 2**discordant),
+    }
+
+
 def summarize(rows: list[dict], prediction_key: str) -> dict:
     matrix = {label: {pred: 0 for pred in LABELS} for label in LABELS}
     for item in rows:
@@ -116,8 +157,11 @@ def summarize(rows: list[dict], prediction_key: str) -> dict:
             "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
             "support": support,
         }
-    negatives = len(rows) - sum(matrix[SUPPORTED].values())
+    positives = sum(matrix[SUPPORTED].values())
+    negatives = len(rows) - positives
     false_supports = sum(matrix[label][SUPPORTED] for label in LABELS if label != SUPPORTED)
+    true_supports = matrix[SUPPORTED][SUPPORTED]
+    auto_supported = true_supports + false_supports
     insufficient = sum(matrix[label][INSUFFICIENT] for label in LABELS)
     return {
         "cases": len(rows),
@@ -126,6 +170,11 @@ def summarize(rows: list[dict], prediction_key: str) -> dict:
         "false_supports": false_supports,
         "non_supported_cases": negatives,
         "false_support_rate": false_supports / negatives if negatives else None,
+        "false_support_wilson_95": wilson_95(false_supports, negatives),
+        "true_supports": true_supports,
+        "supported_cases": positives,
+        "auto_supported": auto_supported,
+        "review_cases": len(rows) - auto_supported,
         "insufficient_predictions": insufficient,
         "resolved_cases": len(rows) - insufficient,
         "support_recall": per_label[SUPPORTED]["recall"],
@@ -168,28 +217,92 @@ def evaluate(data: list[dict], verifier: LocalNLI) -> tuple[list[dict], Counter]
 
 
 def write_report(report: dict, output: Path) -> None:
+    systems = report["systems"]
+    gate = next(item for item in systems if item["id"] == "evidence_gate")
+    majority = next(item for item in systems if item["id"] == "majority")
+    strongest = next(item for item in systems if item["id"] == "strongest_nli")
+    strongest_test = next(
+        item
+        for item in report["false_support_comparisons"]
+        if item["baseline_id"] == "strongest_nli"
+    )
+    top_test = next(
+        item for item in report["false_support_comparisons"] if item["baseline_id"] == "top1_nli"
+    )
+    mixed_total = gate["by_label"][CONFLICTING]["support"]
+    mixed_correct = gate["confusion_matrix"][CONFLICTING][CONFLICTING]
+    mixed_predictions = sum(row[CONFLICTING] for row in gate["confusion_matrix"].values())
+    majority_correct = majority["correct"] / majority["cases"]
     header = (
         "# Real evidence evaluation\n\n"
         f"AVeriTeC development split. **{report['scored_rows']}/{report['dataset_rows']}** rows had "
-        "eligible extractive evidence. Dataset authors supplied the verdict labels. This run estimates "
-        "verification performance given candidate extracts. It does not measure open-web retrieval "
-        "or real procurement approval accuracy.\n\n"
-        "| System | Correct | Macro F1 | Incorrect support | Resolved | Support recall |\n"
+        "eligible extractive evidence. The dataset authors supplied the labels. This evaluates "
+        "claim verification using supplied excerpts. Open-web retrieval and real procurement "
+        "approval remain unmeasured.\n\n"
+        "## Operational decision gate\n\n"
+        "A Supported prediction maps to automatic support. Every other prediction routes to "
+        "review, including Refuted and mixed evidence. This is an evaluation mapping for claims.\n\n"
+        "| System | Incorrect supports among non-supported claims | 95% Wilson interval | "
+        "Correct supports among supported claims (recall) | Auto-support | Review |\n"
         "| --- | ---: | ---: | ---: | ---: | ---: |\n"
     )
-    rows = []
-    for item in report["systems"]:
-        rows.append(
-            f"| {item['label']} | {item['correct']}/{item['cases']} | {item['macro_f1']:.3f} | "
-            f"{item['false_supports']}/{item['non_supported_cases']} | "
-            f"{item['resolved_cases']}/{item['cases']} | {item['support_recall']:.1%} |"
+    operational_rows = []
+    for item in systems:
+        interval = item["false_support_wilson_95"]
+        wilson = f"{interval[0]:.2%}–{interval[1]:.2%}" if interval else "Unavailable"
+        false_rate = item["false_support_rate"]
+        rate = f" ({false_rate:.2%})" if false_rate is not None else ""
+        operational_rows.append(
+            f"| {item['label']} | {item['false_supports']}/{item['non_supported_cases']}{rate} "
+            f"| {wilson} | "
+            f"{item['true_supports']}/{item['supported_cases']} "
+            f"({item['support_recall']:.1%}) | {item['auto_supported']}/{item['cases']} | "
+            f"{item['review_cases']}/{item['cases']} ({item['review_cases'] / item['cases']:.1%}) |"
         )
+    comparison = (
+        "\n\nNeither comparison established a difference in incorrect support on these rows. "
+        f"The two-sided paired exact McNemar test gives p = {strongest_test['exact_mcnemar_p']:.2f} "
+        f"against the strongest-signal baseline and p = {top_test['exact_mcnemar_p']:.2f} against "
+        "the top-passage baseline. These exploratory tests use the paired non-supported cases. "
+        "A low incorrect-support count accompanies low true-support recall and high reviewer workload.\n\n"
+        "## Four-way verdict diagnostics\n\n"
+        f"Always predicting the scored subset's most frequent label, **{report['majority_label']}**, "
+        f"matched **{majority['correct']}/{majority['cases']} ({majority_correct:.1%})** and beat "
+        f"all model-based systems on four-way accuracy. The strongest-signal baseline also "
+        f"matched more verdicts than the gate ({strongest['correct']} versus {gate['correct']}). "
+        "The majority baseline uses this sample's label distribution as a descriptive comparator. "
+        "Here, a resolved verdict is any prediction other than Not Enough Evidence. It is broader "
+        "than auto-support.\n\n"
+        f"The gate recovered **{mixed_correct}/{mixed_total}** mixed-evidence labels and emitted "
+        f"**{mixed_predictions}** conflict verdicts. This run provides no evidence of reliable "
+        "mixed-evidence recognition.\n\n"
+        "| System | Correct | Macro F1 | Resolved verdicts |\n"
+        "| --- | ---: | ---: | ---: |\n"
+    )
+    diagnostic_rows = [
+        f"| {item['label']} | {item['correct']}/{item['cases']} | {item['macro_f1']:.3f} | "
+        f"{item['resolved_cases']}/{item['cases']} |"
+        for item in systems
+    ]
     panel = report["challenge_panel"]
+    panel_mixed = [item for item in panel["rows"] if item.get("gold") == CONFLICTING]
+    panel_refuted_abstentions = sum(
+        item.get("gold") == REFUTED and item.get("evidence_gate") == INSUFFICIENT
+        for item in panel["rows"]
+    )
+    panel_mixed_abstentions = sum(item.get("evidence_gate") == INSUFFICIENT for item in panel_mixed)
+    panel_mixed_refuted = sum(item.get("evidence_gate") == REFUTED for item in panel_mixed)
     challenge = (
         f"\n\n## Curated real-case challenge panel\n\n"
-        f"{panel['scored']}/{panel['requested']} eligible cases were scored. "
-        f"The gate differed from the publisher on {panel['gate_mismatches']} of those cases.\n\n"
-        "| AVeriTeC row | Review focus | Publisher verdict | Gate verdict |\n"
+        f"The hand-selected panel illustrates failure modes rather than estimating accuracy. "
+        f"{panel['scored']} of {panel['requested']} selected cases were eligible for scoring. "
+        f"The gate differed from the publisher on {panel['gate_mismatches']} of those scored cases. "
+        f"For the {len(panel_mixed)} mixed-evidence cases, the gate returned Not Enough Evidence "
+        f"{panel_mixed_abstentions} times and Refuted {panel_mixed_refuted} times. "
+        f"It returned Not Enough Evidence on {panel_refuted_abstentions} publisher-labelled Refuted cases. "
+        "The notes are author commentary. The publisher's verdict remains the scoring label even "
+        "when abstaining seems defensible with the supplied excerpts.\n\n"
+        "| AVeriTeC row | Author commentary | Publisher verdict | Gate verdict |\n"
         "| ---: | --- | --- | --- |\n"
     )
     challenges = [
@@ -199,10 +312,80 @@ def write_report(report: dict, output: Path) -> None:
     ]
     limitations = "\n\n## Boundaries\n\n" + "\n".join(f"- {x}" for x in report["limitations"])
     (output / "REAL_EVIDENCE.md").write_text(
-        header + "\n".join(rows) + challenge + "\n".join(challenges) + limitations + "\n",
+        header
+        + "\n".join(operational_rows)
+        + comparison
+        + "\n".join(diagnostic_rows)
+        + challenge
+        + "\n".join(challenges)
+        + limitations
+        + "\n",
         encoding="utf-8",
         newline="\n",
     )
+
+
+def build_report(rows: list[dict], data: list[dict], excluded: Counter) -> dict:
+    if not rows:
+        raise ValueError("No AVeriTeC rows have eligible evidence")
+    index = {row["case_index"]: row for row in rows}
+    selections = json.loads((BENCHMARK / "real_cases.review.json").read_text(encoding="utf-8"))
+    if len({item["case_index"] for item in selections}) != len(selections):
+        raise ValueError("The curated real-case panel contains duplicates")
+    panel = [
+        entry | {"gold": data[entry["case_index"]]["label"]} | index.get(entry["case_index"], {})
+        for entry in selections
+    ]
+    panel_scored = [item for item in panel if "evidence_gate" in item]
+    counts = Counter(row["gold"] for row in rows)
+    majority = max(LABELS, key=lambda label: counts[label])
+    return {
+        "status": "complete",
+        "dataset": "AVeriTeC development split",
+        "dataset_url": "https://fever.ai/dataset/averitec.html",
+        "dataset_license": "CC BY-NC 4.0",
+        "dataset_revision": DATASET_REV,
+        "dataset_sha256": DATASET_SHA256,
+        "dataset_rows": len(data),
+        "scored_rows": len(rows),
+        "excluded_by_gold": dict(excluded),
+        "same_model": MODEL,
+        "model_revision": MODEL_REV,
+        "model_sha256": MODEL_SHA256,
+        "gate_thresholds": {"support": 0.80, "refute": 0.70, "opposition_review": 0.55},
+        "majority_label": majority,
+        "false_support_comparisons": [
+            compare_false_supports(rows, baseline) for baseline in ("top1_nli", "strongest_nli")
+        ],
+        "systems": [
+            {"id": key, "label": label, **summarize(rows, key)} for key, label in MODEL_SYSTEMS
+        ]
+        + [
+            {
+                "id": "majority",
+                "label": f"Majority class (always {majority})",
+                **summarize([row | {"majority": majority} for row in rows], "majority"),
+            },
+        ],
+        "gate_pipeline_p95_ms": sorted(row["elapsed_ms"] for row in rows)[
+            math.ceil(0.95 * len(rows)) - 1
+        ],
+        "challenge_panel": {
+            "requested": len(selections),
+            "scored": len(panel_scored),
+            "gate_mismatches": sum(row["gold"] != row["evidence_gate"] for row in panel_scored),
+            "purpose": "Hand-selected failure-mode examples. Review notes are author commentary.",
+            "rows": panel,
+        },
+        "limitations": [
+            "Real published claims and independent labels. Only supplied extractive snippets are scored; this is not the official AVeriTeC end-to-end leaderboard task.",
+            "Rows without an eligible excerpt are excluded. Abstractive summaries, boolean labels, questions, justifications and same-publisher fact-check sources are excluded from model input.",
+            "The three NLI systems use the same CPU weights. The strongest-signal baseline scores the same top five excerpts as the gate. Neither NLI baseline can emit a mixed-evidence verdict.",
+            "A single-passage contradiction can be irrelevant or narrowly scoped. A support prediction on a refuted, insufficient or mixed case is counted as incorrect support.",
+            "This audit measures an optional evidence-gate implementation. Rust procurement decisions are evaluated separately with local regression fixtures.",
+            "The scored rows are a filtered subset of a public development split. Their Wilson intervals are descriptive. Thresholds were unchanged in this reporting update.",
+        ],
+    }
 
 
 def main() -> None:
@@ -218,64 +401,13 @@ def main() -> None:
         raise ValueError("AVeriTeC dev checksum mismatch")
     data = json.loads(raw)
     model_path = args.model_path or args.cache / "model"
-    checksums = {}
     for asset, expected in MODEL_SHA256.items():
         location = model_path / asset.rsplit("/", 1)[-1]
         obtained = fetch(f"https://huggingface.co/{MODEL}/resolve/{MODEL_REV}/{asset}", location)
-        checksums[asset] = hashlib.sha256(obtained).hexdigest()
-        if checksums[asset] != expected:
+        if hashlib.sha256(obtained).hexdigest() != expected:
             raise ValueError(f"Model checksum mismatch for {asset}")
     rows, excluded = evaluate(data, LocalNLI(model_path))
-    index = {row["case_index"]: row for row in rows}
-    selections = json.loads((BENCHMARK / "real_cases.review.json").read_text(encoding="utf-8"))
-    panel = [entry | index.get(entry["case_index"], {}) for entry in selections]
-    panel_scored = [item for item in panel if "gold" in item]
-    if len({item["case_index"] for item in selections}) != len(selections):
-        raise ValueError("The curated real-case panel contains duplicates")
-    report = {
-        "status": "complete",
-        "dataset": "AVeriTeC development split",
-        "dataset_url": "https://fever.ai/dataset/averitec.html",
-        "dataset_license": "CC BY-NC 4.0",
-        "dataset_revision": DATASET_REV,
-        "dataset_sha256": DATASET_SHA256,
-        "dataset_rows": len(data),
-        "scored_rows": len(rows),
-        "excluded_by_gold": dict(excluded),
-        "same_model": MODEL,
-        "model_revision": MODEL_REV,
-        "model_sha256": checksums,
-        "gate_thresholds": {"support": 0.80, "refute": 0.70, "opposition_review": 0.55},
-        "systems": [
-            {"id": "top1_nli", "label": "BM25 top passage + NLI", **summarize(rows, "top1_nli")},
-            {
-                "id": "strongest_nli",
-                "label": "Multi-passage strongest signal + NLI",
-                **summarize(rows, "strongest_nli"),
-            },
-            {
-                "id": "evidence_gate",
-                "label": "Multi-passage evidence gate",
-                **summarize(rows, "evidence_gate"),
-            },
-        ],
-        "gate_pipeline_p95_ms": sorted(row["elapsed_ms"] for row in rows)[
-            math.ceil(0.95 * len(rows)) - 1
-        ],
-        "challenge_panel": {
-            "requested": len(selections),
-            "scored": len(panel_scored),
-            "gate_mismatches": sum(row["gold"] != row["evidence_gate"] for row in panel_scored),
-            "rows": panel,
-        },
-        "limitations": [
-            "Real published claims and independent labels. Only supplied extractive snippets are scored; this is not the official AVeriTeC end-to-end leaderboard task.",
-            "Rows without an eligible excerpt are excluded. Abstractive summaries, boolean labels, questions, justifications and same-publisher fact-check sources are excluded from model input.",
-            "All systems use the same CPU NLI weights. The strongest-signal baseline scores the same top five excerpts as the gate. Both baselines have three outputs and cannot explicitly call mixed evidence.",
-            "A single-passage contradiction can be irrelevant or narrowly scoped. A support prediction on a refuted, insufficient or mixed case is counted as incorrect support.",
-            "This audit measures an optional evidence-gate implementation. Rust procurement decisions are evaluated separately with local regression fixtures.",
-        ],
-    }
+    report = build_report(rows, data, excluded)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "real-evidence-summary.json").write_text(
         json.dumps(report, indent=2) + "\n",
