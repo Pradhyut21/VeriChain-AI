@@ -1,0 +1,66 @@
+name: VeriChain checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/trust-core
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install 1.97 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.97 fmt --all -- --check
+      - run: cargo +1.97 clippy --locked --all-targets -- -D warnings
+      - run: cargo +1.97 test --locked
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/intelligence
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . ../../benchmark ../../scripts && ruff format --check . ../../benchmark ../../scripts && python -m pytest
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up --build -d --wait --wait-timeout 150
+      - run: make smoke
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - working-directory: apps/web
+        run: npm ci && npx playwright install --with-deps chromium && npm run test:e2e
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "${{ github.workspace }}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact --exit-code 1
