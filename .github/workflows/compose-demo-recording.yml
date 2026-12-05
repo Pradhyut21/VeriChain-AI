@@ -1,0 +1,35 @@
+name: VeriChain Compose demo recording
+on:
+  push:
+    branches: [codex/compose-demo-capture]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      COMPOSE_PROJECT_NAME: verichain-demo-recording
+      WEB_PORT: 3014
+      VERIDEMO_OUTPUT: ${{ github.workspace }}/demo-artifacts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - working-directory: apps/web
+        run: npm ci && npx playwright install --with-deps chromium
+      - run: docker compose up --build -d --wait --wait-timeout 150
+      - run: mkdir -p "$VERIDEMO_OUTPUT" && node scripts/compose-demo-capture/capture.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verichain-compose-demo
+          path: |
+            demo-artifacts/browser-demo.webm
+            demo-artifacts/capture-results.json
+          if-no-files-found: error
+          retention-days: 3
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --volumes
