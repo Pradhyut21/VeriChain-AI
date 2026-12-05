@@ -1,0 +1,10 @@
+{
+  "version": "procurement/1.0.0",
+  "currency": "USD",
+  "budget_minor": 2500000,
+  "approved_vendors": ["atlas supply", "meridian office", "northstar systems"],
+  "required_documents": ["purchase_order", "quotation", "invoice", "policy"],
+  "required_approvals": ["finance"],
+  "valid_from": "2026-01-01",
+  "max_document_age_days": 90
+}
