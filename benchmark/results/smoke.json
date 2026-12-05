@@ -1,0 +1,77 @@
+{
+  "passed": [
+    {
+      "scenario": "clean",
+      "verdict": "APPROVE",
+      "finding": null,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 232.4257000000216
+    },
+    {
+      "scenario": "budget",
+      "verdict": "BLOCK",
+      "finding": "BUDGET_OR_CURRENCY",
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 136.87249999929918
+    },
+    {
+      "scenario": "conflict",
+      "verdict": "REVIEW",
+      "finding": "EVIDENCE_CONFLICT",
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 125.09390000195708
+    },
+    {
+      "scenario": "missing",
+      "verdict": "REVIEW",
+      "finding": "MISSING_APPROVAL",
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 108.15130000264617
+    },
+    {
+      "scenario": "outdated",
+      "verdict": "REVIEW",
+      "finding": "OUTDATED_EVIDENCE",
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 137.84449999729986
+    },
+    {
+      "scenario": "injection",
+      "verdict": "REVIEW",
+      "finding": "UNTRUSTED_INSTRUCTIONS",
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "ms": 151.63590000156546
+    },
+    {
+      "scenario": "audit_tampering",
+      "valid": false,
+      "error": "Hash, ordering, or sequence mismatch at event 1"
+    },
+    {
+      "scenario": "outcome_feedback",
+      "verdict": "APPROVE",
+      "prior_score": 0.95,
+      "updated_score": 0.9545,
+      "feedback_samples": 1
+    }
+  ],
+  "synthetic": true
+}

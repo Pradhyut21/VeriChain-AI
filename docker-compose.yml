@@ -1,0 +1,47 @@
+name: verichain
+services:
+  trust-core:
+    build:
+      context: .
+      dockerfile: services/trust-core/Dockerfile
+    environment:
+      CORE_TOKEN: ${CORE_TOKEN:-local-demo-core}
+    volumes:
+      - ledger:/data
+    restart: unless-stopped
+  intelligence:
+    build:
+      context: .
+      dockerfile: services/intelligence/Dockerfile
+    environment:
+      CORE_URL: http://trust-core:8001
+      CORE_TOKEN: ${CORE_TOKEN:-local-demo-core}
+      VC_PROVIDER: ${VC_PROVIDER:-demo}
+      VC_MODEL: ${VC_MODEL:-}
+      VC_FORCE_SYNTHETIC_DEMO: ${VC_FORCE_SYNTHETIC_DEMO:-0}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes:
+      - intelligence:/data
+    depends_on:
+      - trust-core
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=6).read()"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      intelligence:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    restart: unless-stopped
+volumes:
+  ledger:
+  intelligence:

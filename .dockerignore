@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/.next
+**/target
+**/.venv
+**/__pycache__
+.env
+var

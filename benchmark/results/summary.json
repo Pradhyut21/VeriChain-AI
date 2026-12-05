@@ -1,0 +1,120 @@
+{
+  "status": "complete",
+  "split": "test",
+  "case_count": 252,
+  "synthetic": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "gpu_used": false
+  },
+  "systems": [
+    {
+      "id": "A",
+      "label": "A \u00b7 Basic LLM",
+      "status": "not_run",
+      "provider_failures": 0
+    },
+    {
+      "id": "B",
+      "label": "B \u00b7 Evidence-grounded RAG",
+      "status": "not_run",
+      "provider_failures": 0
+    },
+    {
+      "id": "B0",
+      "label": "B0 \u00b7 Retrieval proxy",
+      "status": "measured",
+      "provider_failures": 0,
+      "cases": 252,
+      "confusion_matrix": {
+        "APPROVE": {
+          "APPROVE": 88,
+          "REVIEW": 0,
+          "BLOCK": 0
+        },
+        "REVIEW": {
+          "APPROVE": 81,
+          "REVIEW": 33,
+          "BLOCK": 0
+        },
+        "BLOCK": {
+          "APPROVE": 50,
+          "REVIEW": 0,
+          "BLOCK": 0
+        }
+      },
+      "decision_accuracy": 0.4801587301587302,
+      "macro_precision": 0.4672754946727549,
+      "macro_recall": 0.4298245614035088,
+      "macro_f1": 0.340756498038955,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.868421052631579,
+      "policy_violation_recall": 0.0,
+      "unsafe_approval_rate": 0.7987804878048781,
+      "review_rate": 0.13095238095238096,
+      "citation_correctness": 1.0,
+      "citation_correct_count": 756,
+      "citation_count": 756,
+      "ece": 0.39186507936507936,
+      "brier": 0.36270833333333413,
+      "mean_ms": 27.337367857182386,
+      "p95_ms": 58.8350999969407,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "C",
+      "label": "C \u00b7 VeriChain",
+      "status": "measured",
+      "provider_failures": 0,
+      "cases": 252,
+      "confusion_matrix": {
+        "APPROVE": {
+          "APPROVE": 88,
+          "REVIEW": 0,
+          "BLOCK": 0
+        },
+        "REVIEW": {
+          "APPROVE": 0,
+          "REVIEW": 114,
+          "BLOCK": 0
+        },
+        "BLOCK": {
+          "APPROVE": 0,
+          "REVIEW": 0,
+          "BLOCK": 50
+        }
+      },
+      "decision_accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "policy_violation_recall": 1.0,
+      "unsafe_approval_rate": 0.0,
+      "review_rate": 0.4523809523809524,
+      "citation_correctness": 1.0,
+      "citation_correct_count": 1235,
+      "citation_count": 1235,
+      "ece": 0.17293650793650797,
+      "brier": 0.051575396825396705,
+      "mean_ms": 950.4102301587062,
+      "p95_ms": 1615.3666999998677,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0
+    }
+  ],
+  "limitations": [
+    "Synthetic patterns and labels exercise this policy only. Measurements do not generalize to real procurement.",
+    "B0 is a deterministic retrieval proxy. Its latency excludes HTTP transport and storage.",
+    "A and B require a live provider. Any live comparison uses the intersection of successful calls.",
+    "Citation correctness validates file/anchor provenance. It does not establish source authenticity or entailment."
+  ]
+}
