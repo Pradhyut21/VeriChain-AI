@@ -1,5 +1,7 @@
 # Three-minute SpectoV demo
 
+[Public demo video](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026)
+
 ## Recording sequence
 
 | Time | Screen | Narration |
@@ -8,7 +10,7 @@
 | 0:28–0:47 | TrustBench safety checks | “We recorded zero unsafe approvals across 164 author-generated cases that should have been reviewed or blocked. Those cases test our configured procurement rules.” |
 | 0:47–1:25 | Lab → Quotation mismatch | “FastAPI extracts both amounts and keeps the source excerpts. Rust applies the policy and routes the conflicting purchase to review. Check the conflict state, then open the evidence graph to read the quotation and purchase order.” |
 | 1:25–2:19 | Decision inspector → Record reviewed outcome → Error attribution | “I’ll record BLOCK for this synthetic REVIEW case. The inspector links the original decision to the rules and documents that drove it. The reason for the disagreement is undetermined. The outcome becomes a new ledger event and enters the calibration cohort for future cases.” |
-| 2:19–3:00 | TrustBench → AVeriTeC | “On outside data, the gate reviewed 299 of 310 eligible claims and correctly supported only 9 of 78. The incorrect-support difference was inconclusive. A majority-class baseline wins on four-way accuracy. The gate missed every mixed-evidence label, so real-world conflict detection remains an open limitation.” |
+| 2:19–3:00 | TrustBench → AVeriTeC | “In the Quotation mismatch demo, Rust routes a structured amount conflict to review, while the separate AVeriTeC text verification gate identified zero of 26 mixed-evidence claims. It reviewed 299 of 310 eligible claims and correctly supported 9 of 78. The incorrect-support difference was inconclusive. A majority-class baseline wins on four-way accuracy.” |
 
 ## Official presentation order
 

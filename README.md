@@ -2,6 +2,8 @@
 
 Procurement decision assurance for SpectoV National Hackathon 2026, challenge **SNH-AI-05**. VeriChain checks purchase requests against source evidence and a versioned Rust policy, records a machine-readable audit receipt, then uses reviewer-attested outcomes to adjust later reliability estimates.
 
+[Watch the demo](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026) · [Follow the three-minute walkthrough](DEMO_SCRIPT.md) · [Submission entries](SUBMISSION.md)
+
 ## Evaluation results
 
 - **Procurement safety checks.** The prototype approved **0 of 164** cases that were labelled REVIEW or BLOCK, and audit verification detected an altered ledger record in a separate acceptance test. Project authors wrote the synthetic generator and the procurement rules. The historical 252/252 verdict match measures agreement with those fixtures. It does not estimate real-world accuracy. [Acceptance log](benchmark/results/smoke.json) · [Historical regression output](benchmark/results/summary.json)
@@ -11,6 +13,8 @@ Procurement decision assurance for SpectoV National Hackathon 2026, challenge **
 
 The external run tests claim verification given published excerpts on 310 of 500 development rows. The binary policy maps model output `Supported` to auto-support and the other outcomes to review. It routed 25 of the 26 publisher-labelled mixed-evidence claims to a reviewer, including rows 18, 47 and 370 in the case panel. It missed the mixed-evidence label on every case and incorrectly auto-supported one. No thresholds were tuned on the development rows. Real procurement approvals, full web retrieval, and source authenticity still require independent evaluation.
 
+In the Quotation mismatch demo, Rust routes a structured amount conflict to `REVIEW`, while the separate AVeriTeC text verification gate identified 0 of 26 mixed-evidence claims.
+
 ## AI tools, data and libraries
 
 - **Development:** OpenAI Codex assisted with implementation, evaluation, documentation, and presentation materials.
@@ -19,7 +23,7 @@ The external run tests claim verification given published excerpts on 310 of 500
 
 ## Run locally with Docker Compose
 
-Requires Docker with the Compose v2 plugin. Run from the repository root.
+Docker Compose is the quickest setup. It needs Docker with the Compose v2 plugin and uses the Rust 1.97 build image. Run from the repository root.
 
 ```sh
 docker compose up --build -d --wait
@@ -35,12 +39,12 @@ docker compose down
 
 ### Native Windows run
 
-Requires Node 22, Rust stable with a linker, Python 3.12 or 3.13, and uv. Open three PowerShell terminals from the repository root.
+Requires Node 22, Rust with a linker, Python 3.12 or 3.13, and uv. Rust edition 2024 requires Rust 1.85 or newer. To match CI, install Rust 1.97 with `rustup toolchain install 1.97 --profile minimal`. Open three PowerShell terminals from the repository root. [Rust 2024 release notes](https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/)
 
 ```powershell
 # Terminal 1
 Set-Location services/trust-core
-cargo run --locked
+cargo +1.97 run --locked
 ```
 
 ```powershell
@@ -102,4 +106,8 @@ Keyword retrieval is the default. To enable optional semantic reranking in a nat
 - [Dataset card](DATASET_CARD.md), [real-evidence comparison](benchmark/results/REAL_EVIDENCE.md), [case predictions](benchmark/results/real-evidence-predictions.jsonl), [historical synthetic regression](benchmark/results/COMPARISON.md), [acceptance log](benchmark/results/smoke.json)
 - [Three-minute demo](DEMO_SCRIPT.md), [submission form draft](SUBMISSION.md), [changelog](CHANGELOG.md)
 
-The prototype assumes a trusted local operator. User authentication, authenticated source documents and independently archived checkpoints are deployment requirements. Use synthetic examples when showing it to evaluators.
+The SQLite prototype assumes a trusted local operator. User authentication, authenticated source documents and independently archived checkpoints are deployment requirements.
+
+## License
+
+Original VeriChain AI code is licensed under MIT. AVeriTeC-derived benchmark material retains its CC BY-NC 4.0 terms. [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

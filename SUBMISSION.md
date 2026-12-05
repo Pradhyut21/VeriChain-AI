@@ -26,8 +26,13 @@ Next.js, TypeScript, React Flow, Tailwind CSS, TanStack Query, Python, FastAPI, 
 
 **Validated behavior**
 
-The author-generated procurement suite recorded zero unsafe approvals in 164 review-or-block cases. The acceptance suite detected ledger tampering. The real-claim evidence gate routed 299 of 310 cases to review and missed all 26 mixed-evidence labels. The two incorrect support calls versus four for the same-model baseline do not establish a difference.
+The author-generated procurement suite recorded zero unsafe approvals in 164 review-or-block cases. The acceptance suite detected ledger tampering. In the Quotation mismatch demo, Rust routes a structured amount conflict to `REVIEW`, while the separate AVeriTeC text verification gate identified 0 of 26 mixed-evidence claims. The text gate routed 299 of 310 cases to review. The two incorrect support calls versus four for the same-model baseline do not establish a difference.
+
+**Evaluator links**
+
+- [Source repository](https://github.com/Pradhyut21/VeriChain-AI)
+- [Demo video release](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026)
 
 **Before sending**
 
-Confirm your registration ID and any portal-assigned project ID. The challenge code above identifies the problem statement. Use an evaluator-accessible source repository, a presentation Drive link with viewer access and a demonstration video up to five minutes. Enter contact details directly on the official form. [Official submission form](https://snh.hiringspectov.com/submission/)
+Confirm your registration ID and any portal-assigned project ID. The challenge code above identifies the problem statement. Set the presentation's Drive sharing to **Anyone with the link → Viewer** and check the link in a signed-out window. The form accepts a demo up to five minutes. Enter contact details directly on the official form. [Official submission form](https://snh.hiringspectov.com/submission/)

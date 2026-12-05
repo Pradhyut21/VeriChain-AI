@@ -1,8 +1,16 @@
 # Third-party notices
 
-The real-evidence evaluator fetches [AVeriTeC](https://fever.ai/dataset/averitec.html) by Michael Schlichtkrull, Zhijiang Guo and Andreas Vlachos under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [pinned author release](https://github.com/MichSchli/AVeriTeC/tree/7c62d1ec8df3fb560d6efe2b85fa191135636f81) provides the development split and reference labels. Project modifications include filtering to eligible source extracts and recording verdict predictions, derived measures and original case-review commentary. The evaluation artifacts report indices and attribution. The repository does not bundle third-party claim texts, source excerpts or model weights. The optional [NLI DeBERTa v3 xsmall model](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) (Apache-2.0) runs via ONNX Runtime and Tokenizers.
+Original VeriChain AI software is covered by the [MIT License](LICENSE). Third-party dependencies, models and data retain their own terms.
 
-The original project code lives in the application, infrastructure, tests and benchmark paths in this repository. No prior project implementation or winner project source was vendored. Generated materials are labelled synthetic. See the [research review](RESEARCH.md) and [contribution disclosure](HACKATHON_CONTRIBUTIONS.md).
+## AVeriTeC evaluation material
+
+The evaluator fetches the development split of [AVeriTeC](https://fever.ai/dataset/averitec.html) by Michael Schlichtkrull, Zhijiang Guo and Andreas Vlachos from the [pinned author release](https://github.com/MichSchli/AVeriTeC/tree/7c62d1ec8df3fb560d6efe2b85fa191135636f81). AVeriTeC and its derived material in the [report](benchmark/results/REAL_EVIDENCE.md), [summary](benchmark/results/real-evidence-summary.json) and [per-row predictions](benchmark/results/real-evidence-predictions.jsonl) retain the [CC BY-NC 4.0 terms](https://creativecommons.org/licenses/by-nc/4.0/).
+
+VeriChain filters rows to those with eligible source excerpts and adds model predictions, metrics and original case-review commentary. The retained artifacts include dataset row indices, reference verdicts, claim categories and source hostnames. The evaluation fetches full claim texts, excerpts and weights for local use. The [NLI DeBERTa v3 xsmall model](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) (Apache-2.0) runs via ONNX Runtime and Tokenizers.
+
+## Dependencies
+
+The original project code lives in the application, infrastructure, tests and benchmark paths in this repository. The project reviewed earlier work and other hackathon projects as references. Generated procurement materials are labelled synthetic. See the [research review](RESEARCH.md) and [contribution disclosure](HACKATHON_CONTRIBUTIONS.md).
 
 | Component | Use and license source |
 | --- | --- |
