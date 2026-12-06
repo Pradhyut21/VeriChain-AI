@@ -2,13 +2,13 @@
 
 Procurement decision assurance for SpectoV National Hackathon 2026, challenge **SNH-AI-05**. VeriChain checks purchase requests against source evidence and a versioned Rust policy, records a machine-readable audit receipt, then uses reviewer-attested outcomes to adjust later reliability estimates.
 
-[Watch the demo](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026) · [Follow the three-minute walkthrough](DEMO_SCRIPT.md) · [Submission entries](SUBMISSION.md)
+[Watch the three-minute submission demo](https://github.com/Pradhyut21/VeriChain-AI/releases/download/spectov-2026/VeriChain-AI-Final-Demo.mp4) · [Walkthrough](DEMO_SCRIPT.md) · [Submission entries](SUBMISSION.md)
 
 ## Evaluation results
 
-- **Risk and coverage on real claims.** The comparison evaluates incorrect supports and automatic support together. It uses frozen thresholds fitted on the AVeriTeC training split and the same eligible development claims as the original evaluation. The report includes uncertainty, mixed-evidence failures, and CPU latency. [Results](benchmark/results/AVERITEC_RISK_COVERAGE.md) · [Risk–coverage chart](benchmark/results/averitec-risk-coverage.svg) · [Reproduction protocol](benchmark/AVERITEC_PROTOCOL.md)
+- **Document stress tests.** We wrote 36 cases with OCR-like text, currency formats and rounding. Two quotes with conflicting totals were incorrectly approved. The targeted fix routed both to review on the same cases. Unsafe approvals fell from 2/20 to 0/20 among review-or-block cases. Seven extra reviews remained. [Original and retest results](benchmark/procurement_stress.md)
+- **Risk and coverage on real claims.** The optional text decision gate was evaluated with train-frozen thresholds on the same eligible AVeriTeC development claims as the original run. At a 1% incorrect-support cap, even perfect support ranking would still send at least 74.2% of these cases to review. The report records the measured operating points, mixed-evidence failures and CPU latency. [Results](benchmark/results/AVERITEC_RISK_COVERAGE.md) · [Risk–coverage chart](benchmark/results/averitec-risk-coverage.svg) · [Reproduction protocol](benchmark/AVERITEC_PROTOCOL.md)
 - **Procurement safety and reliability.** In the Quotation mismatch demo, Rust routes a structured amount conflict to `REVIEW`. The acceptance suite also exercises ledger tamper detection and post-decision feedback. The historical procurement regression uses project-authored synthetic cases. [Acceptance log](benchmark/results/smoke.json) · [Historical regression](benchmark/results/COMPARISON.md)
-- **Document stress tests.** Handwritten OCR-like, currency and rounding variations exposed conflicts between totals in the same quote. VeriChain now flags those conflicting fields and routes the affected cases to review. The original and targeted retest results show the remaining extraction gaps. [Stress cases and results](benchmark/procurement_stress.md)
 - **Original claim verification report.** The original NLI thresholds, majority-class diagnostic, and curated real cases remain in the historical report. AVeriTeC measures verification from supplied excerpts. Real procurement accuracy and open-web retrieval require separate evaluation. [Original results and case-by-case failure notes](benchmark/results/REAL_EVIDENCE.md)
 
 ## AI tools, data and libraries

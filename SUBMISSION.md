@@ -26,12 +26,13 @@ Next.js, TypeScript, React Flow, Tailwind CSS, TanStack Query, Python, FastAPI, 
 
 **Validated behavior**
 
-The Quotation mismatch demo shows Rust routing a structured amount conflict to review, with both source documents linked in the evidence graph. The acceptance suite checks altered-ledger detection and confirms that a reviewed outcome changes the next reliability estimate. A separate AVeriTeC experiment measures automatic support, incorrect support, and review workload on published claim excerpts. [Demo walkthrough](DEMO_SCRIPT.md)
+We wrote 36 difficult procurement cases and found two unsafe approvals caused by conflicting totals in one quotation. The fix preserves both fields for the reviewer and routes the affected cases to review. The same-panel retest had zero unsafe approvals among 20 review-or-block cases. Seven extra reviews remained. The demo also shows altered-ledger detection and a reviewed outcome changing the next reliability estimate. [Stress test](benchmark/procurement_stress.md) · [Demo walkthrough](DEMO_SCRIPT.md)
 
 **Evaluator links**
 
-- [Source repository](https://github.com/Pradhyut21/VeriChain-AI)
-- [Demo video release](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026)
+- [Source branch with the procurement fix](https://github.com/Pradhyut21/VeriChain-AI/tree/codex/averitec-calibration)
+- [Three-minute demo MP4](https://github.com/Pradhyut21/VeriChain-AI/releases/download/spectov-2026/VeriChain-AI-Final-Demo.mp4)
+- [Final presentation on Google Drive](https://docs.google.com/presentation/d/19JWmxqLF6B7c3Ne1fgXeQ9sSdzkfPaZr/edit)
 
 **Before sending**
 

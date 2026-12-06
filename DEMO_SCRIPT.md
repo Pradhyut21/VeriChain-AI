@@ -1,16 +1,17 @@
 # Three-minute SpectoV demo
 
-[Public demo video](https://github.com/Pradhyut21/VeriChain-AI/releases/tag/spectov-2026)
+[Public demo video](https://github.com/Pradhyut21/VeriChain-AI/releases/download/spectov-2026/VeriChain-AI-Final-Demo.mp4)
 
 ## Recording sequence
 
 | Time | Screen | Narration |
 | --- | --- | --- |
-| 0:00–0:28 | Audit ledger → Verify ledger | “VeriChain AI records a receipt for each purchase verdict. Here the verifier checks sequence, hashes and receipt integrity. In the acceptance suite, altering an audit record made verification fail.” |
-| 0:28–0:47 | TrustBench safety checks | “We recorded zero unsafe approvals across 164 author-generated cases that should have been reviewed or blocked. Those cases test our configured procurement rules.” |
-| 0:47–1:25 | Lab → Quotation mismatch | “FastAPI extracts both amounts and keeps the source excerpts. Rust applies the policy and routes the conflicting purchase to review. Check the conflict state, then open the evidence graph to read the quotation and purchase order.” |
-| 1:25–2:19 | Decision inspector → Record reviewed outcome → Error attribution | “I’ll record BLOCK for this synthetic REVIEW case. The inspector links the original decision to the rules and documents that drove it. The reason for the disagreement is undetermined. The outcome becomes a new ledger event and enters the calibration cohort for future cases.” |
-| 2:19–3:00 | TrustBench → AVeriTeC | “In the Quotation mismatch demo, Rust routes a structured amount conflict to review, while the separate AVeriTeC text verification gate identified zero of 26 mixed-evidence claims. It reviewed 299 of 310 eligible claims and correctly supported 9 of 78. The incorrect-support difference was inconclusive. A majority-class baseline wins on four-way accuracy.” |
+| 0:00–0:44 | Procurement problem and decision workflow | Compare the quote to the purchase order. Show how VeriChain links evidence, findings, receipts and a reviewed outcome. |
+| 0:44–0:59 | AVeriTeC review floor | On these eligible claims, even perfect support ranking would send at least 74.2% to review at a 1% incorrect-support cap. |
+| 0:59–1:32 | Procurement stress test and retest | Handwrite 36 cases, find two unsafe approvals, patch the extractor, and repeat the same cases. Both now reach review. Seven extra reviews remain. |
+| 1:32–2:06 | Compose demo and ledger | Start with an empty workspace. Run a valid purchase, verify the receipt, and show that changing one audit event fails verification. |
+| 2:06–2:43 | Case evidence and outcome feedback | Show an example of the conflicting totals. Open the quotation mismatch, inspect its source excerpt, and record an outcome to update the next reliability estimate. |
+| 2:43–3:00 | Reproduce | Point to the original annotations, per-case results and targeted retest. |
 
 ## Official presentation order
 
