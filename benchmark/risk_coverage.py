@@ -28,9 +28,7 @@ def wilson_95(successes: int, total: int) -> tuple[float, float] | None:
     proportion = successes / total
     denominator = 1 + z**2 / total
     centre = (proportion + z**2 / (2 * total)) / denominator
-    half_width = z * math.sqrt(
-        proportion * (1 - proportion) / total + z**2 / (4 * total**2)
-    )
+    half_width = z * math.sqrt(proportion * (1 - proportion) / total + z**2 / (4 * total**2))
     half_width /= denominator
     return max(0.0, centre - half_width), min(1.0, centre + half_width)
 
@@ -78,8 +76,7 @@ def sweep_support(
         points.append(
             {
                 "threshold": threshold,
-                "operating_point": threshold is not None
-                and threshold == operating_threshold,
+                "operating_point": threshold is not None and threshold == operating_threshold,
                 "auto_supported": auto_supported,
                 "true_supports": auto_supported - false_supports,
                 "false_supports": false_supports,
@@ -228,9 +225,7 @@ def write_risk_coverage_svg(
             f'class="legend">{escape(name)}</text>'
         )
 
-    allowed_false = math.floor(
-        math.nextafter(max_wrong_support_rate * negatives, math.inf)
-    )
+    allowed_false = math.floor(math.nextafter(max_wrong_support_rate * negatives, math.inf))
     supported = cases - negatives
     theoretical_limit = (supported + allowed_false) / cases
     footer = (
@@ -238,9 +233,7 @@ def write_risk_coverage_svg(
         f"cases can be auto-supported. Even all {supported} true supports would cap coverage "
         f"at {_percent(theoretical_limit)}."
     )
-    full_panel = _panel(
-        "All score thresholds", 104, 1, full_y, max_wrong_support_rate, series
-    )
+    full_panel = _panel("All score thresholds", 104, 1, full_y, max_wrong_support_rate, series)
     detail_panel = _panel(
         "Near the risk target",
         654,

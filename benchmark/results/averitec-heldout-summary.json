@@ -1,0 +1,5067 @@
+{
+  "dataset": "AVeriTeC development split",
+  "scored_rows": 310,
+  "frozen_sha256": "f6466e680524de5d65c263af6038054dafac5ab6d0280ec61b52e2e313a344e0",
+  "selected_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "risk_cap": 0.01,
+  "models": [
+    {
+      "model": {
+        "name": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "assets": {
+          "config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+          "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "onnx/model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"
+        }
+      },
+      "thresholds": {
+        "top1_nli": 0.9767729043960571,
+        "strongest_nli": 0.9817303419113159,
+        "calibrated_gate": 0.7374895274375172
+      },
+      "conflict_thresholds": {
+        "entailment": 0.65,
+        "contradiction": 0.85
+      },
+      "systems": {
+        "top1_nli": {
+          "cases": 310,
+          "correct": 95,
+          "macro_f1": 0.204660785751763,
+          "false_supports": 2,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.008620689655172414,
+          "false_support_wilson_95": [
+            0.0023672963054105767,
+            0.030881560192953607
+          ],
+          "true_supports": 7,
+          "supported_cases": 78,
+          "auto_supported": 9,
+          "review_cases": 301,
+          "insufficient_predictions": 208,
+          "resolved_cases": 102,
+          "support_recall": 0.08974358974358974,
+          "by_label": {
+            "Supported": {
+              "precision": 0.7777777777777778,
+              "recall": 0.08974358974358974,
+              "f1": 0.16091954022988506,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7741935483870968,
+              "recall": 0.3891891891891892,
+              "f1": 0.5179856115107914,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.07692307692307693,
+              "recall": 0.7619047619047619,
+              "f1": 0.13973799126637557,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 7,
+              "Refuted": 8,
+              "Not Enough Evidence": 63,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 1,
+              "Refuted": 72,
+              "Not Enough Evidence": 112,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 5,
+              "Not Enough Evidence": 16,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 8,
+              "Not Enough Evidence": 17,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "strongest_nli": {
+          "cases": 310,
+          "correct": 116,
+          "macro_f1": 0.22598831526063337,
+          "false_supports": 2,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.008620689655172414,
+          "false_support_wilson_95": [
+            0.0023672963054105767,
+            0.030881560192953607
+          ],
+          "true_supports": 6,
+          "supported_cases": 78,
+          "auto_supported": 8,
+          "review_cases": 302,
+          "insufficient_predictions": 177,
+          "resolved_cases": 133,
+          "support_recall": 0.07692307692307693,
+          "by_label": {
+            "Supported": {
+              "precision": 0.75,
+              "recall": 0.07692307692307693,
+              "f1": 0.13953488372093026,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.76,
+              "recall": 0.5135135135135135,
+              "f1": 0.6129032258064517,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.0847457627118644,
+              "recall": 0.7142857142857143,
+              "f1": 0.15151515151515152,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 6,
+              "Refuted": 12,
+              "Not Enough Evidence": 60,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 1,
+              "Refuted": 95,
+              "Not Enough Evidence": 89,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 6,
+              "Not Enough Evidence": 15,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 12,
+              "Not Enough Evidence": 13,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "calibrated_gate": {
+          "cases": 310,
+          "correct": 108,
+          "macro_f1": 0.22511290464415107,
+          "false_supports": 2,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.008620689655172414,
+          "false_support_wilson_95": [
+            0.0023672963054105767,
+            0.030881560192953607
+          ],
+          "true_supports": 7,
+          "supported_cases": 78,
+          "auto_supported": 9,
+          "review_cases": 301,
+          "insufficient_predictions": 197,
+          "resolved_cases": 113,
+          "support_recall": 0.08974358974358974,
+          "by_label": {
+            "Supported": {
+              "precision": 0.7777777777777778,
+              "recall": 0.08974358974358974,
+              "f1": 0.16091954022988506,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7980769230769231,
+              "recall": 0.4486486486486487,
+              "f1": 0.5743944636678201,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.09137055837563451,
+              "recall": 0.8571428571428571,
+              "f1": 0.1651376146788991,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 7,
+              "Refuted": 8,
+              "Not Enough Evidence": 63,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 1,
+              "Refuted": 83,
+              "Not Enough Evidence": 101,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 3,
+              "Not Enough Evidence": 18,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 10,
+              "Not Enough Evidence": 15,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "legacy_gate": {
+          "cases": 310,
+          "correct": 110,
+          "macro_f1": 0.23582708033643068,
+          "false_supports": 2,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.008620689655172414,
+          "false_support_wilson_95": [
+            0.0023672963054105767,
+            0.030881560192953607
+          ],
+          "true_supports": 9,
+          "supported_cases": 78,
+          "auto_supported": 11,
+          "review_cases": 299,
+          "insufficient_predictions": 195,
+          "resolved_cases": 115,
+          "support_recall": 0.11538461538461539,
+          "by_label": {
+            "Supported": {
+              "precision": 0.8181818181818182,
+              "recall": 0.11538461538461539,
+              "f1": 0.20224719101123595,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7980769230769231,
+              "recall": 0.4486486486486487,
+              "f1": 0.5743944636678201,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.09230769230769231,
+              "recall": 0.8571428571428571,
+              "f1": 0.16666666666666666,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 9,
+              "Refuted": 8,
+              "Not Enough Evidence": 61,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 1,
+              "Refuted": 83,
+              "Not Enough Evidence": 101,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 3,
+              "Not Enough Evidence": 18,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 10,
+              "Not Enough Evidence": 15,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        }
+      },
+      "median_ms": 93.17349999999999,
+      "p95_ms": 593.282,
+      "risk_coverage": {
+        "top1_nli": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9938145875930786,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.991468071937561,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 2,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9910741448402405,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 3,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9906085729598999,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.989738404750824,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 4,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9878039360046387,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 5,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9866263270378113,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 5,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9844428896903992,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 6,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.98011314868927,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 7,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9767729043960571,
+            "operating_point": true,
+            "auto_supported": 9,
+            "true_supports": 7,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9332006573677063,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 8,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.8922255039215088,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 9,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7938469052314758,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 9,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          }
+        ],
+        "strongest_nli": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9938145875930786,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.991468071937561,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 2,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9910741448402405,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 3,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9906085729598999,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.989738404750824,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 4,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9878039360046387,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 5,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9866263270378113,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 5,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9844428896903992,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 6,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9817303419113159,
+            "operating_point": true,
+            "auto_supported": 8,
+            "true_supports": 6,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.98011314868927,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 7,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.9332006573677063,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 8,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.8922255039215088,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 9,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7938469052314758,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 9,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.6110593676567078,
+            "operating_point": false,
+            "auto_supported": 13,
+            "true_supports": 9,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.041935483870967745,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          }
+        ],
+        "calibrated_gate": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9011283426895934,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.750133906661543,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 2,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.7482009409766638,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 2,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.7441331574451387,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.7431306727042853,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 3,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.742916700867416,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 4,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7426882353320291,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 5,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.741824002074706,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 6,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7408704441259567,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 7,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7374895274375172,
+            "operating_point": true,
+            "auto_supported": 9,
+            "true_supports": 7,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7222069086081742,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 8,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.7109285669413039,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 9,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.6766545218165382,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 9,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.533370899625638,
+            "operating_point": false,
+            "auto_supported": 13,
+            "true_supports": 9,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.041935483870967745,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.5221088896762786,
+            "operating_point": false,
+            "auto_supported": 14,
+            "true_supports": 10,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04516129032258064,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.5129244685308494,
+            "operating_point": false,
+            "auto_supported": 15,
+            "true_supports": 11,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04838709677419355,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.49175246112936316,
+            "operating_point": false,
+            "auto_supported": 16,
+            "true_supports": 12,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05161290322580645,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.49021400254248654,
+            "operating_point": false,
+            "auto_supported": 17,
+            "true_supports": 13,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.054838709677419356,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.4595787614794669,
+            "operating_point": false,
+            "auto_supported": 18,
+            "true_supports": 14,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05806451612903226,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.4504035208915958,
+            "operating_point": false,
+            "auto_supported": 19,
+            "true_supports": 14,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06129032258064516,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.43788372948389687,
+            "operating_point": false,
+            "auto_supported": 20,
+            "true_supports": 15,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06451612903225806,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.42189740805056436,
+            "operating_point": false,
+            "auto_supported": 21,
+            "true_supports": 16,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06774193548387097,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.41986308532531313,
+            "operating_point": false,
+            "auto_supported": 22,
+            "true_supports": 16,
+            "false_supports": 6,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07096774193548387,
+            "false_support_rate": 0.02586206896551724,
+            "false_support_wilson_95": [
+              0.011905530664315073,
+              0.05526441858849247
+            ]
+          },
+          {
+            "threshold": 0.4190521128294741,
+            "operating_point": false,
+            "auto_supported": 23,
+            "true_supports": 16,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07419354838709677,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.39001586310152164,
+            "operating_point": false,
+            "auto_supported": 24,
+            "true_supports": 16,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07741935483870968,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.38887647961779487,
+            "operating_point": false,
+            "auto_supported": 25,
+            "true_supports": 17,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08064516129032258,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.3859747120604838,
+            "operating_point": false,
+            "auto_supported": 26,
+            "true_supports": 17,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08387096774193549,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.3844284897066476,
+            "operating_point": false,
+            "auto_supported": 27,
+            "true_supports": 17,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08709677419354839,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.3812580432735174,
+            "operating_point": false,
+            "auto_supported": 28,
+            "true_supports": 18,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.09032258064516129,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.37133026460739066,
+            "operating_point": false,
+            "auto_supported": 29,
+            "true_supports": 19,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0935483870967742,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.37106857319736586,
+            "operating_point": false,
+            "auto_supported": 30,
+            "true_supports": 20,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0967741935483871,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.3709660757899167,
+            "operating_point": false,
+            "auto_supported": 31,
+            "true_supports": 20,
+            "false_supports": 11,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1,
+            "false_support_rate": 0.04741379310344827,
+            "false_support_wilson_95": [
+              0.026678403603678884,
+              0.08289291159218284
+            ]
+          },
+          {
+            "threshold": 0.3708737920167997,
+            "operating_point": false,
+            "auto_supported": 32,
+            "true_supports": 20,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1032258064516129,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.37038574137698166,
+            "operating_point": false,
+            "auto_supported": 33,
+            "true_supports": 21,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1064516129032258,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.3701498892949891,
+            "operating_point": false,
+            "auto_supported": 34,
+            "true_supports": 22,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.10967741935483871,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.37008801045616085,
+            "operating_point": false,
+            "auto_supported": 35,
+            "true_supports": 22,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11290322580645161,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.3700102299415491,
+            "operating_point": false,
+            "auto_supported": 36,
+            "true_supports": 23,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11612903225806452,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.3696721637563512,
+            "operating_point": false,
+            "auto_supported": 37,
+            "true_supports": 23,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11935483870967742,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.36946736126199825,
+            "operating_point": false,
+            "auto_supported": 38,
+            "true_supports": 24,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12258064516129032,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.369149580911353,
+            "operating_point": false,
+            "auto_supported": 39,
+            "true_supports": 24,
+            "false_supports": 15,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12580645161290321,
+            "false_support_rate": 0.06465517241379311,
+            "false_support_wilson_95": [
+              0.039569871890817024,
+              0.10392253605948808
+            ]
+          },
+          {
+            "threshold": 0.36199602580719126,
+            "operating_point": false,
+            "auto_supported": 40,
+            "true_supports": 24,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12903225806451613,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.34268942287007276,
+            "operating_point": false,
+            "auto_supported": 41,
+            "true_supports": 25,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13225806451612904,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.3404145045615138,
+            "operating_point": false,
+            "auto_supported": 42,
+            "true_supports": 26,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13548387096774195,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.33714560579846753,
+            "operating_point": false,
+            "auto_supported": 43,
+            "true_supports": 27,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13870967741935483,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.33306808006516664,
+            "operating_point": false,
+            "auto_supported": 44,
+            "true_supports": 27,
+            "false_supports": 17,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14193548387096774,
+            "false_support_rate": 0.07327586206896551,
+            "false_support_wilson_95": [
+              0.04625011264276735,
+              0.11420284168475942
+            ]
+          },
+          {
+            "threshold": 0.3328481655717909,
+            "operating_point": false,
+            "auto_supported": 45,
+            "true_supports": 27,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14516129032258066,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.3326988978676299,
+            "operating_point": false,
+            "auto_supported": 46,
+            "true_supports": 28,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14838709677419354,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.3316800051889289,
+            "operating_point": false,
+            "auto_supported": 47,
+            "true_supports": 29,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15161290322580645,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.3315037221543183,
+            "operating_point": false,
+            "auto_supported": 48,
+            "true_supports": 30,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15483870967741936,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.32044857629285245,
+            "operating_point": false,
+            "auto_supported": 49,
+            "true_supports": 31,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15806451612903225,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.2595542339239409,
+            "operating_point": false,
+            "auto_supported": 50,
+            "true_supports": 31,
+            "false_supports": 19,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16129032258064516,
+            "false_support_rate": 0.08189655172413793,
+            "false_support_wilson_95": [
+              0.05305441794995611,
+              0.12435908275479235
+            ]
+          },
+          {
+            "threshold": 0.2511222658456851,
+            "operating_point": false,
+            "auto_supported": 51,
+            "true_supports": 31,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16451612903225807,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.23353332030692928,
+            "operating_point": false,
+            "auto_supported": 52,
+            "true_supports": 31,
+            "false_supports": 21,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16774193548387098,
+            "false_support_rate": 0.09051724137931035,
+            "false_support_wilson_95": [
+              0.05996602509376197,
+              0.13440802198820817
+            ]
+          },
+          {
+            "threshold": 0.20557529181189665,
+            "operating_point": false,
+            "auto_supported": 53,
+            "true_supports": 31,
+            "false_supports": 22,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.17096774193548386,
+            "false_support_rate": 0.09482758620689655,
+            "false_support_wilson_95": [
+              0.06345787507817421,
+              0.13939644519240676
+            ]
+          },
+          {
+            "threshold": 0.19026510355547238,
+            "operating_point": false,
+            "auto_supported": 54,
+            "true_supports": 31,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.17419354838709677,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.13642170580061672,
+            "operating_point": false,
+            "auto_supported": 55,
+            "true_supports": 32,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1774193548387097,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.07194184724903009,
+            "operating_point": false,
+            "auto_supported": 56,
+            "true_supports": 32,
+            "false_supports": 24,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.18064516129032257,
+            "false_support_rate": 0.10344827586206896,
+            "false_support_wilson_95": [
+              0.0705068214322776,
+              0.14930804521552507
+            ]
+          },
+          {
+            "threshold": 0.06909329791663771,
+            "operating_point": false,
+            "auto_supported": 57,
+            "true_supports": 32,
+            "false_supports": 25,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.18387096774193548,
+            "false_support_rate": 0.10775862068965517,
+            "false_support_wilson_95": [
+              0.07406158801954549,
+              0.15423355181686801
+            ]
+          },
+          {
+            "threshold": 0.06842342055415057,
+            "operating_point": false,
+            "auto_supported": 58,
+            "true_supports": 32,
+            "false_supports": 26,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1870967741935484,
+            "false_support_rate": 0.11206896551724138,
+            "false_support_wilson_95": [
+              0.07763518159531319,
+              0.15914023142971118
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": {
+        "name": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "license": "Apache-2.0",
+        "assets": {
+          "config.json": "897e756eb59d3183adb505952e7910e7cbc7750a43f3b3747a96b688d2b02a47",
+          "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "onnx/model_quint8_avx2.onnx": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b"
+        }
+      },
+      "thresholds": {
+        "top1_nli": 0.9846237301826477,
+        "strongest_nli": 0.9846237301826477,
+        "calibrated_gate": 0.9846237301826477
+      },
+      "conflict_thresholds": {
+        "entailment": 0.85,
+        "contradiction": 0.85
+      },
+      "systems": {
+        "top1_nli": {
+          "cases": 310,
+          "correct": 89,
+          "macro_f1": 0.20275323344858495,
+          "false_supports": 7,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.03017241379310345,
+          "false_support_wilson_95": [
+            0.01469087365340701,
+            0.06095934878801138
+          ],
+          "true_supports": 10,
+          "supported_cases": 78,
+          "auto_supported": 17,
+          "review_cases": 293,
+          "insufficient_predictions": 204,
+          "resolved_cases": 106,
+          "support_recall": 0.1282051282051282,
+          "by_label": {
+            "Supported": {
+              "precision": 0.5882352941176471,
+              "recall": 0.1282051282051282,
+              "f1": 0.21052631578947367,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7191011235955056,
+              "recall": 0.34594594594594597,
+              "f1": 0.46715328467153283,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.07352941176470588,
+              "recall": 0.7142857142857143,
+              "f1": 0.13333333333333333,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 10,
+              "Refuted": 10,
+              "Not Enough Evidence": 58,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 6,
+              "Refuted": 64,
+              "Not Enough Evidence": 115,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 6,
+              "Not Enough Evidence": 15,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 9,
+              "Not Enough Evidence": 16,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "strongest_nli": {
+          "cases": 310,
+          "correct": 108,
+          "macro_f1": 0.22298794113114503,
+          "false_supports": 8,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.034482758620689655,
+          "false_support_wilson_95": [
+            0.017574592043126905,
+            0.06655590358690232
+          ],
+          "true_supports": 10,
+          "supported_cases": 78,
+          "auto_supported": 18,
+          "review_cases": 292,
+          "insufficient_predictions": 168,
+          "resolved_cases": 142,
+          "support_recall": 0.1282051282051282,
+          "by_label": {
+            "Supported": {
+              "precision": 0.5555555555555556,
+              "recall": 0.1282051282051282,
+              "f1": 0.20833333333333334,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.6935483870967742,
+              "recall": 0.4648648648648649,
+              "f1": 0.5566343042071198,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.07142857142857142,
+              "recall": 0.5714285714285714,
+              "f1": 0.12698412698412698,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 10,
+              "Refuted": 18,
+              "Not Enough Evidence": 50,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Refuted": {
+              "Supported": 7,
+              "Refuted": 86,
+              "Not Enough Evidence": 92,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 9,
+              "Not Enough Evidence": 12,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 11,
+              "Not Enough Evidence": 14,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "calibrated_gate": {
+          "cases": 310,
+          "correct": 103,
+          "macro_f1": 0.2171845995634366,
+          "false_supports": 7,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.03017241379310345,
+          "false_support_wilson_95": [
+            0.01469087365340701,
+            0.06095934878801138
+          ],
+          "true_supports": 9,
+          "supported_cases": 78,
+          "auto_supported": 16,
+          "review_cases": 294,
+          "insufficient_predictions": 176,
+          "resolved_cases": 134,
+          "support_recall": 0.11538461538461539,
+          "by_label": {
+            "Supported": {
+              "precision": 0.5625,
+              "recall": 0.11538461538461539,
+              "f1": 0.19148936170212766,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7017543859649122,
+              "recall": 0.43243243243243246,
+              "f1": 0.5351170568561874,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.07954545454545454,
+              "recall": 0.6666666666666666,
+              "f1": 0.14213197969543145,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 9,
+              "Refuted": 16,
+              "Not Enough Evidence": 51,
+              "Conflicting Evidence/Cherrypicking": 2
+            },
+            "Refuted": {
+              "Supported": 6,
+              "Refuted": 80,
+              "Not Enough Evidence": 97,
+              "Conflicting Evidence/Cherrypicking": 2
+            },
+            "Not Enough Evidence": {
+              "Supported": 0,
+              "Refuted": 7,
+              "Not Enough Evidence": 14,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 1,
+              "Refuted": 11,
+              "Not Enough Evidence": 14,
+              "Conflicting Evidence/Cherrypicking": 0
+            }
+          }
+        },
+        "legacy_gate": {
+          "cases": 310,
+          "correct": 108,
+          "macro_f1": 0.25142344798726285,
+          "false_supports": 17,
+          "non_supported_cases": 232,
+          "false_support_rate": 0.07327586206896551,
+          "false_support_wilson_95": [
+            0.04625011264276735,
+            0.11420284168475942
+          ],
+          "true_supports": 15,
+          "supported_cases": 78,
+          "auto_supported": 32,
+          "review_cases": 278,
+          "insufficient_predictions": 159,
+          "resolved_cases": 151,
+          "support_recall": 0.19230769230769232,
+          "by_label": {
+            "Supported": {
+              "precision": 0.46875,
+              "recall": 0.19230769230769232,
+              "f1": 0.2727272727272727,
+              "support": 78
+            },
+            "Refuted": {
+              "precision": 0.7017543859649122,
+              "recall": 0.43243243243243246,
+              "f1": 0.5351170568561874,
+              "support": 185
+            },
+            "Not Enough Evidence": {
+              "precision": 0.07547169811320754,
+              "recall": 0.5714285714285714,
+              "f1": 0.13333333333333333,
+              "support": 21
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "precision": 0.2,
+              "recall": 0.038461538461538464,
+              "f1": 0.06451612903225806,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "Supported": {
+              "Supported": 15,
+              "Refuted": 16,
+              "Not Enough Evidence": 45,
+              "Conflicting Evidence/Cherrypicking": 2
+            },
+            "Refuted": {
+              "Supported": 12,
+              "Refuted": 80,
+              "Not Enough Evidence": 91,
+              "Conflicting Evidence/Cherrypicking": 2
+            },
+            "Not Enough Evidence": {
+              "Supported": 2,
+              "Refuted": 7,
+              "Not Enough Evidence": 12,
+              "Conflicting Evidence/Cherrypicking": 0
+            },
+            "Conflicting Evidence/Cherrypicking": {
+              "Supported": 3,
+              "Refuted": 11,
+              "Not Enough Evidence": 11,
+              "Conflicting Evidence/Cherrypicking": 1
+            }
+          }
+        }
+      },
+      "median_ms": 256.1085,
+      "p95_ms": 1502.241,
+      "risk_coverage": {
+        "top1_nli": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979324340820312,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979172348976135,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 1,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9972199201583862,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 2,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9965621829032898,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964195489883423,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 4,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964082837104797,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 4,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.994231104850769,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 4,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.993389368057251,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 5,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.9931185245513916,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 5,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.9929282069206238,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 5,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.9904553294181824,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 5,
+            "false_supports": 6,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.02586206896551724,
+            "false_support_wilson_95": [
+              0.011905530664315073,
+              0.05526441858849247
+            ]
+          },
+          {
+            "threshold": 0.9897246360778809,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 6,
+            "false_supports": 6,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.02586206896551724,
+            "false_support_wilson_95": [
+              0.011905530664315073,
+              0.05526441858849247
+            ]
+          },
+          {
+            "threshold": 0.989709198474884,
+            "operating_point": false,
+            "auto_supported": 13,
+            "true_supports": 6,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.041935483870967745,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9894399046897888,
+            "operating_point": false,
+            "auto_supported": 14,
+            "true_supports": 7,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04516129032258064,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9875954389572144,
+            "operating_point": false,
+            "auto_supported": 15,
+            "true_supports": 8,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04838709677419355,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9855445027351379,
+            "operating_point": false,
+            "auto_supported": 16,
+            "true_supports": 9,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05161290322580645,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9848153591156006,
+            "operating_point": false,
+            "auto_supported": 17,
+            "true_supports": 10,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.054838709677419356,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9846237301826477,
+            "operating_point": true,
+            "auto_supported": 17,
+            "true_supports": 10,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.054838709677419356,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.983155369758606,
+            "operating_point": false,
+            "auto_supported": 18,
+            "true_supports": 10,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05806451612903226,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9823055863380432,
+            "operating_point": false,
+            "auto_supported": 19,
+            "true_supports": 11,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06129032258064516,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9811190366744995,
+            "operating_point": false,
+            "auto_supported": 20,
+            "true_supports": 12,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06451612903225806,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9794599413871765,
+            "operating_point": false,
+            "auto_supported": 21,
+            "true_supports": 13,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06774193548387097,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.977874219417572,
+            "operating_point": false,
+            "auto_supported": 22,
+            "true_supports": 14,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07096774193548387,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9765327572822571,
+            "operating_point": false,
+            "auto_supported": 23,
+            "true_supports": 14,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07419354838709677,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9750720262527466,
+            "operating_point": false,
+            "auto_supported": 24,
+            "true_supports": 15,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07741935483870968,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9632512331008911,
+            "operating_point": false,
+            "auto_supported": 25,
+            "true_supports": 15,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08064516129032258,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.9557826519012451,
+            "operating_point": false,
+            "auto_supported": 26,
+            "true_supports": 16,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08387096774193549,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.9545583128929138,
+            "operating_point": false,
+            "auto_supported": 27,
+            "true_supports": 16,
+            "false_supports": 11,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08709677419354839,
+            "false_support_rate": 0.04741379310344827,
+            "false_support_wilson_95": [
+              0.026678403603678884,
+              0.08289291159218284
+            ]
+          },
+          {
+            "threshold": 0.9519210457801819,
+            "operating_point": false,
+            "auto_supported": 28,
+            "true_supports": 16,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.09032258064516129,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.9422693848609924,
+            "operating_point": false,
+            "auto_supported": 29,
+            "true_supports": 16,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0935483870967742,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.9415650963783264,
+            "operating_point": false,
+            "auto_supported": 30,
+            "true_supports": 17,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0967741935483871,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.9365420341491699,
+            "operating_point": false,
+            "auto_supported": 31,
+            "true_supports": 17,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.9308071136474609,
+            "operating_point": false,
+            "auto_supported": 32,
+            "true_supports": 17,
+            "false_supports": 15,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1032258064516129,
+            "false_support_rate": 0.06465517241379311,
+            "false_support_wilson_95": [
+              0.039569871890817024,
+              0.10392253605948808
+            ]
+          },
+          {
+            "threshold": 0.9281538128852844,
+            "operating_point": false,
+            "auto_supported": 33,
+            "true_supports": 17,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1064516129032258,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.8803054094314575,
+            "operating_point": false,
+            "auto_supported": 34,
+            "true_supports": 17,
+            "false_supports": 17,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.10967741935483871,
+            "false_support_rate": 0.07327586206896551,
+            "false_support_wilson_95": [
+              0.04625011264276735,
+              0.11420284168475942
+            ]
+          },
+          {
+            "threshold": 0.8319726586341858,
+            "operating_point": false,
+            "auto_supported": 35,
+            "true_supports": 17,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11290322580645161,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.78849858045578,
+            "operating_point": false,
+            "auto_supported": 36,
+            "true_supports": 18,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11612903225806452,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.7706454396247864,
+            "operating_point": false,
+            "auto_supported": 37,
+            "true_supports": 18,
+            "false_supports": 19,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11935483870967742,
+            "false_support_rate": 0.08189655172413793,
+            "false_support_wilson_95": [
+              0.05305441794995611,
+              0.12435908275479235
+            ]
+          },
+          {
+            "threshold": 0.690528154373169,
+            "operating_point": false,
+            "auto_supported": 38,
+            "true_supports": 18,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12258064516129032,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.5391392111778259,
+            "operating_point": false,
+            "auto_supported": 39,
+            "true_supports": 19,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12580645161290321,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.5327150225639343,
+            "operating_point": false,
+            "auto_supported": 40,
+            "true_supports": 19,
+            "false_supports": 21,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12903225806451613,
+            "false_support_rate": 0.09051724137931035,
+            "false_support_wilson_95": [
+              0.05996602509376197,
+              0.13440802198820817
+            ]
+          }
+        ],
+        "strongest_nli": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979324340820312,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979172348976135,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 1,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9972199201583862,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 2,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9965621829032898,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964195489883423,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 4,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964082837104797,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 4,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.994231104850769,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 4,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.993389368057251,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 5,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.9931185245513916,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 5,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.9929282069206238,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 5,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.992520809173584,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 5,
+            "false_supports": 6,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.02586206896551724,
+            "false_support_wilson_95": [
+              0.011905530664315073,
+              0.05526441858849247
+            ]
+          },
+          {
+            "threshold": 0.9904553294181824,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 5,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9897246360778809,
+            "operating_point": false,
+            "auto_supported": 13,
+            "true_supports": 6,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.041935483870967745,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.989709198474884,
+            "operating_point": false,
+            "auto_supported": 14,
+            "true_supports": 6,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04516129032258064,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9894399046897888,
+            "operating_point": false,
+            "auto_supported": 15,
+            "true_supports": 7,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04838709677419355,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9875954389572144,
+            "operating_point": false,
+            "auto_supported": 16,
+            "true_supports": 8,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05161290322580645,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9855445027351379,
+            "operating_point": false,
+            "auto_supported": 17,
+            "true_supports": 9,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.054838709677419356,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9848153591156006,
+            "operating_point": false,
+            "auto_supported": 18,
+            "true_supports": 10,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05806451612903226,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9846237301826477,
+            "operating_point": true,
+            "auto_supported": 18,
+            "true_supports": 10,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05806451612903226,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.983155369758606,
+            "operating_point": false,
+            "auto_supported": 19,
+            "true_supports": 10,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06129032258064516,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9823055863380432,
+            "operating_point": false,
+            "auto_supported": 20,
+            "true_supports": 11,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06451612903225806,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9811190366744995,
+            "operating_point": false,
+            "auto_supported": 21,
+            "true_supports": 12,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06774193548387097,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9794599413871765,
+            "operating_point": false,
+            "auto_supported": 22,
+            "true_supports": 13,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07096774193548387,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.977874219417572,
+            "operating_point": false,
+            "auto_supported": 23,
+            "true_supports": 14,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07419354838709677,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9765327572822571,
+            "operating_point": false,
+            "auto_supported": 24,
+            "true_supports": 14,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07741935483870968,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.9632512331008911,
+            "operating_point": false,
+            "auto_supported": 25,
+            "true_supports": 14,
+            "false_supports": 11,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08064516129032258,
+            "false_support_rate": 0.04741379310344827,
+            "false_support_wilson_95": [
+              0.026678403603678884,
+              0.08289291159218284
+            ]
+          },
+          {
+            "threshold": 0.9557826519012451,
+            "operating_point": false,
+            "auto_supported": 26,
+            "true_supports": 15,
+            "false_supports": 11,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08387096774193549,
+            "false_support_rate": 0.04741379310344827,
+            "false_support_wilson_95": [
+              0.026678403603678884,
+              0.08289291159218284
+            ]
+          },
+          {
+            "threshold": 0.9545583128929138,
+            "operating_point": false,
+            "auto_supported": 27,
+            "true_supports": 15,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08709677419354839,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.9519210457801819,
+            "operating_point": false,
+            "auto_supported": 28,
+            "true_supports": 15,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.09032258064516129,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.9422693848609924,
+            "operating_point": false,
+            "auto_supported": 29,
+            "true_supports": 15,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0935483870967742,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.9415650963783264,
+            "operating_point": false,
+            "auto_supported": 30,
+            "true_supports": 16,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0967741935483871,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.9365420341491699,
+            "operating_point": false,
+            "auto_supported": 31,
+            "true_supports": 16,
+            "false_supports": 15,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1,
+            "false_support_rate": 0.06465517241379311,
+            "false_support_wilson_95": [
+              0.039569871890817024,
+              0.10392253605948808
+            ]
+          },
+          {
+            "threshold": 0.9308071136474609,
+            "operating_point": false,
+            "auto_supported": 32,
+            "true_supports": 16,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1032258064516129,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.9281538128852844,
+            "operating_point": false,
+            "auto_supported": 33,
+            "true_supports": 16,
+            "false_supports": 17,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1064516129032258,
+            "false_support_rate": 0.07327586206896551,
+            "false_support_wilson_95": [
+              0.04625011264276735,
+              0.11420284168475942
+            ]
+          },
+          {
+            "threshold": 0.8856261968612671,
+            "operating_point": false,
+            "auto_supported": 34,
+            "true_supports": 16,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.10967741935483871,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.8319726586341858,
+            "operating_point": false,
+            "auto_supported": 35,
+            "true_supports": 16,
+            "false_supports": 19,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11290322580645161,
+            "false_support_rate": 0.08189655172413793,
+            "false_support_wilson_95": [
+              0.05305441794995611,
+              0.12435908275479235
+            ]
+          },
+          {
+            "threshold": 0.8090491890907288,
+            "operating_point": false,
+            "auto_supported": 36,
+            "true_supports": 16,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11612903225806452,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.78849858045578,
+            "operating_point": false,
+            "auto_supported": 37,
+            "true_supports": 17,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11935483870967742,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.7706454396247864,
+            "operating_point": false,
+            "auto_supported": 38,
+            "true_supports": 17,
+            "false_supports": 21,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12258064516129032,
+            "false_support_rate": 0.09051724137931035,
+            "false_support_wilson_95": [
+              0.05996602509376197,
+              0.13440802198820817
+            ]
+          },
+          {
+            "threshold": 0.7398057579994202,
+            "operating_point": false,
+            "auto_supported": 39,
+            "true_supports": 17,
+            "false_supports": 22,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12580645161290321,
+            "false_support_rate": 0.09482758620689655,
+            "false_support_wilson_95": [
+              0.06345787507817421,
+              0.13939644519240676
+            ]
+          },
+          {
+            "threshold": 0.5391392111778259,
+            "operating_point": false,
+            "auto_supported": 40,
+            "true_supports": 18,
+            "false_supports": 22,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12903225806451613,
+            "false_support_rate": 0.09482758620689655,
+            "false_support_wilson_95": [
+              0.06345787507817421,
+              0.13939644519240676
+            ]
+          },
+          {
+            "threshold": 0.5327150225639343,
+            "operating_point": false,
+            "auto_supported": 41,
+            "true_supports": 18,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13225806451612904,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          }
+        ],
+        "calibrated_gate": [
+          {
+            "threshold": null,
+            "operating_point": false,
+            "auto_supported": 0,
+            "true_supports": 0,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979324340820312,
+            "operating_point": false,
+            "auto_supported": 1,
+            "true_supports": 1,
+            "false_supports": 0,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0032258064516129032,
+            "false_support_rate": 0.0,
+            "false_support_wilson_95": [
+              0.0,
+              0.016288310121142503
+            ]
+          },
+          {
+            "threshold": 0.9979172348976135,
+            "operating_point": false,
+            "auto_supported": 2,
+            "true_supports": 1,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0064516129032258064,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9965621829032898,
+            "operating_point": false,
+            "auto_supported": 3,
+            "true_supports": 2,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.00967741935483871,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964195489883423,
+            "operating_point": false,
+            "auto_supported": 4,
+            "true_supports": 3,
+            "false_supports": 1,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.012903225806451613,
+            "false_support_rate": 0.004310344827586207,
+            "false_support_wilson_95": [
+              0.0007612873549753488,
+              0.024007295954777998
+            ]
+          },
+          {
+            "threshold": 0.9964082837104797,
+            "operating_point": false,
+            "auto_supported": 5,
+            "true_supports": 3,
+            "false_supports": 2,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.016129032258064516,
+            "false_support_rate": 0.008620689655172414,
+            "false_support_wilson_95": [
+              0.0023672963054105767,
+              0.030881560192953607
+            ]
+          },
+          {
+            "threshold": 0.994231104850769,
+            "operating_point": false,
+            "auto_supported": 6,
+            "true_supports": 3,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.01935483870967742,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.993389368057251,
+            "operating_point": false,
+            "auto_supported": 7,
+            "true_supports": 4,
+            "false_supports": 3,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02258064516129032,
+            "false_support_rate": 0.01293103448275862,
+            "false_support_wilson_95": [
+              0.0044072865578661385,
+              0.03732184312910889
+            ]
+          },
+          {
+            "threshold": 0.9931185245513916,
+            "operating_point": false,
+            "auto_supported": 8,
+            "true_supports": 4,
+            "false_supports": 4,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.025806451612903226,
+            "false_support_rate": 0.017241379310344827,
+            "false_support_wilson_95": [
+              0.0067247443953962135,
+              0.043484658480189654
+            ]
+          },
+          {
+            "threshold": 0.9929282069206238,
+            "operating_point": false,
+            "auto_supported": 9,
+            "true_supports": 4,
+            "false_supports": 5,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.02903225806451613,
+            "false_support_rate": 0.021551724137931036,
+            "false_support_wilson_95": [
+              0.00923990708986426,
+              0.049449768974332446
+            ]
+          },
+          {
+            "threshold": 0.992520809173584,
+            "operating_point": false,
+            "auto_supported": 10,
+            "true_supports": 4,
+            "false_supports": 6,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03225806451612903,
+            "false_support_rate": 0.02586206896551724,
+            "false_support_wilson_95": [
+              0.011905530664315073,
+              0.05526441858849247
+            ]
+          },
+          {
+            "threshold": 0.9904553294181824,
+            "operating_point": false,
+            "auto_supported": 11,
+            "true_supports": 4,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.035483870967741936,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9897246360778809,
+            "operating_point": false,
+            "auto_supported": 12,
+            "true_supports": 5,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.03870967741935484,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9894399046897888,
+            "operating_point": false,
+            "auto_supported": 13,
+            "true_supports": 6,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.041935483870967745,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9875954389572144,
+            "operating_point": false,
+            "auto_supported": 14,
+            "true_supports": 7,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04516129032258064,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9855445027351379,
+            "operating_point": false,
+            "auto_supported": 15,
+            "true_supports": 8,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.04838709677419355,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9848153591156006,
+            "operating_point": false,
+            "auto_supported": 16,
+            "true_supports": 9,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05161290322580645,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.9846237301826477,
+            "operating_point": true,
+            "auto_supported": 16,
+            "true_supports": 9,
+            "false_supports": 7,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05161290322580645,
+            "false_support_rate": 0.03017241379310345,
+            "false_support_wilson_95": [
+              0.01469087365340701,
+              0.06095934878801138
+            ]
+          },
+          {
+            "threshold": 0.983155369758606,
+            "operating_point": false,
+            "auto_supported": 17,
+            "true_supports": 9,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.054838709677419356,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9823055863380432,
+            "operating_point": false,
+            "auto_supported": 18,
+            "true_supports": 10,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.05806451612903226,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9811190366744995,
+            "operating_point": false,
+            "auto_supported": 19,
+            "true_supports": 11,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06129032258064516,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9794599413871765,
+            "operating_point": false,
+            "auto_supported": 20,
+            "true_supports": 12,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06451612903225806,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.977874219417572,
+            "operating_point": false,
+            "auto_supported": 21,
+            "true_supports": 13,
+            "false_supports": 8,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.06774193548387097,
+            "false_support_rate": 0.034482758620689655,
+            "false_support_wilson_95": [
+              0.017574592043126905,
+              0.06655590358690232
+            ]
+          },
+          {
+            "threshold": 0.9765327572822571,
+            "operating_point": false,
+            "auto_supported": 22,
+            "true_supports": 13,
+            "false_supports": 9,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07096774193548387,
+            "false_support_rate": 0.03879310344827586,
+            "false_support_wilson_95": [
+              0.020541143542267378,
+              0.0720696252763727
+            ]
+          },
+          {
+            "threshold": 0.9632512331008911,
+            "operating_point": false,
+            "auto_supported": 23,
+            "true_supports": 13,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07419354838709677,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.9557826519012451,
+            "operating_point": false,
+            "auto_supported": 24,
+            "true_supports": 14,
+            "false_supports": 10,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.07741935483870968,
+            "false_support_rate": 0.04310344827586207,
+            "false_support_wilson_95": [
+              0.023578789466866954,
+              0.07751225254038396
+            ]
+          },
+          {
+            "threshold": 0.9545583128929138,
+            "operating_point": false,
+            "auto_supported": 25,
+            "true_supports": 14,
+            "false_supports": 11,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08064516129032258,
+            "false_support_rate": 0.04741379310344827,
+            "false_support_wilson_95": [
+              0.026678403603678884,
+              0.08289291159218284
+            ]
+          },
+          {
+            "threshold": 0.9519210457801819,
+            "operating_point": false,
+            "auto_supported": 26,
+            "true_supports": 14,
+            "false_supports": 12,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08387096774193549,
+            "false_support_rate": 0.05172413793103448,
+            "false_support_wilson_95": [
+              0.02983272207879007,
+              0.08821886630568251
+            ]
+          },
+          {
+            "threshold": 0.9422693848609924,
+            "operating_point": false,
+            "auto_supported": 27,
+            "true_supports": 14,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.08709677419354839,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.9415650963783264,
+            "operating_point": false,
+            "auto_supported": 28,
+            "true_supports": 15,
+            "false_supports": 13,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.09032258064516129,
+            "false_support_rate": 0.05603448275862069,
+            "false_support_wilson_95": [
+              0.033035849629752895,
+              0.09349601194333054
+            ]
+          },
+          {
+            "threshold": 0.9365420341491699,
+            "operating_point": false,
+            "auto_supported": 29,
+            "true_supports": 15,
+            "false_supports": 14,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0935483870967742,
+            "false_support_rate": 0.0603448275862069,
+            "false_support_wilson_95": [
+              0.036282922614938415,
+              0.09872921214675588
+            ]
+          },
+          {
+            "threshold": 0.9308071136474609,
+            "operating_point": false,
+            "auto_supported": 30,
+            "true_supports": 15,
+            "false_supports": 15,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.0967741935483871,
+            "false_support_rate": 0.06465517241379311,
+            "false_support_wilson_95": [
+              0.039569871890817024,
+              0.10392253605948808
+            ]
+          },
+          {
+            "threshold": 0.9281538128852844,
+            "operating_point": false,
+            "auto_supported": 31,
+            "true_supports": 15,
+            "false_supports": 16,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1,
+            "false_support_rate": 0.06896551724137931,
+            "false_support_wilson_95": [
+              0.04289325158200208,
+              0.10907942955691385
+            ]
+          },
+          {
+            "threshold": 0.9150603413581848,
+            "operating_point": false,
+            "auto_supported": 32,
+            "true_supports": 15,
+            "false_supports": 17,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1032258064516129,
+            "false_support_rate": 0.07327586206896551,
+            "false_support_wilson_95": [
+              0.04625011264276735,
+              0.11420284168475942
+            ]
+          },
+          {
+            "threshold": 0.8856261968612671,
+            "operating_point": false,
+            "auto_supported": 33,
+            "true_supports": 15,
+            "false_supports": 18,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1064516129032258,
+            "false_support_rate": 0.07758620689655173,
+            "false_support_wilson_95": [
+              0.04963790766098259,
+              0.11929531985515504
+            ]
+          },
+          {
+            "threshold": 0.8319726586341858,
+            "operating_point": false,
+            "auto_supported": 34,
+            "true_supports": 15,
+            "false_supports": 19,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.10967741935483871,
+            "false_support_rate": 0.08189655172413793,
+            "false_support_wilson_95": [
+              0.05305441794995611,
+              0.12435908275479235
+            ]
+          },
+          {
+            "threshold": 0.8090491890907288,
+            "operating_point": false,
+            "auto_supported": 35,
+            "true_supports": 15,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11290322580645161,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.78849858045578,
+            "operating_point": false,
+            "auto_supported": 36,
+            "true_supports": 16,
+            "false_supports": 20,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11612903225806452,
+            "false_support_rate": 0.08620689655172414,
+            "false_support_wilson_95": [
+              0.05649769685870233,
+              0.129396077034657
+            ]
+          },
+          {
+            "threshold": 0.7706454396247864,
+            "operating_point": false,
+            "auto_supported": 37,
+            "true_supports": 16,
+            "false_supports": 21,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.11935483870967742,
+            "false_support_rate": 0.09051724137931035,
+            "false_support_wilson_95": [
+              0.05996602509376197,
+              0.13440802198820817
+            ]
+          },
+          {
+            "threshold": 0.7398057579994202,
+            "operating_point": false,
+            "auto_supported": 38,
+            "true_supports": 16,
+            "false_supports": 22,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12258064516129032,
+            "false_support_rate": 0.09482758620689655,
+            "false_support_wilson_95": [
+              0.06345787507817421,
+              0.13939644519240676
+            ]
+          },
+          {
+            "threshold": 0.5391392111778259,
+            "operating_point": false,
+            "auto_supported": 39,
+            "true_supports": 17,
+            "false_supports": 22,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12580645161290321,
+            "false_support_rate": 0.09482758620689655,
+            "false_support_wilson_95": [
+              0.06345787507817421,
+              0.13939644519240676
+            ]
+          },
+          {
+            "threshold": 0.5327150225639343,
+            "operating_point": false,
+            "auto_supported": 40,
+            "true_supports": 17,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.12903225806451613,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.3831315040588379,
+            "operating_point": false,
+            "auto_supported": 41,
+            "true_supports": 18,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13225806451612904,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.38118311762809753,
+            "operating_point": false,
+            "auto_supported": 42,
+            "true_supports": 19,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13548387096774195,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.2991827428340912,
+            "operating_point": false,
+            "auto_supported": 43,
+            "true_supports": 20,
+            "false_supports": 23,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.13870967741935483,
+            "false_support_rate": 0.09913793103448276,
+            "false_support_wilson_95": [
+              0.06697188220680507,
+              0.14436271125238676
+            ]
+          },
+          {
+            "threshold": 0.29302141070365906,
+            "operating_point": false,
+            "auto_supported": 44,
+            "true_supports": 20,
+            "false_supports": 24,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14193548387096774,
+            "false_support_rate": 0.10344827586206896,
+            "false_support_wilson_95": [
+              0.0705068214322776,
+              0.14930804521552507
+            ]
+          },
+          {
+            "threshold": 0.26384973526000977,
+            "operating_point": false,
+            "auto_supported": 45,
+            "true_supports": 20,
+            "false_supports": 25,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14516129032258066,
+            "false_support_rate": 0.10775862068965517,
+            "false_support_wilson_95": [
+              0.07406158801954549,
+              0.15423355181686801
+            ]
+          },
+          {
+            "threshold": 0.2630635201931,
+            "operating_point": false,
+            "auto_supported": 46,
+            "true_supports": 20,
+            "false_supports": 26,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.14838709677419354,
+            "false_support_rate": 0.11206896551724138,
+            "false_support_wilson_95": [
+              0.07763518159531319,
+              0.15914023142971118
+            ]
+          },
+          {
+            "threshold": 0.23915068805217743,
+            "operating_point": false,
+            "auto_supported": 47,
+            "true_supports": 20,
+            "false_supports": 27,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15161290322580645,
+            "false_support_rate": 0.11637931034482758,
+            "false_support_wilson_95": [
+              0.08122669282719686,
+              0.16402899338643834
+            ]
+          },
+          {
+            "threshold": 0.13908638060092926,
+            "operating_point": false,
+            "auto_supported": 48,
+            "true_supports": 21,
+            "false_supports": 27,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15483870967741936,
+            "false_support_rate": 0.11637931034482758,
+            "false_support_wilson_95": [
+              0.08122669282719686,
+              0.16402899338643834
+            ]
+          },
+          {
+            "threshold": 0.10185129940509796,
+            "operating_point": false,
+            "auto_supported": 49,
+            "true_supports": 21,
+            "false_supports": 28,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.15806451612903225,
+            "false_support_rate": 0.1206896551724138,
+            "false_support_wilson_95": [
+              0.08483529222070792,
+              0.16890066718153818
+            ]
+          },
+          {
+            "threshold": 0.09464098513126373,
+            "operating_point": false,
+            "auto_supported": 50,
+            "true_supports": 21,
+            "false_supports": 29,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16129032258064516,
+            "false_support_rate": 0.125,
+            "false_support_wilson_95": [
+              0.0884602206359889,
+              0.17375601195486795
+            ]
+          },
+          {
+            "threshold": 0.08858911693096161,
+            "operating_point": false,
+            "auto_supported": 51,
+            "true_supports": 22,
+            "false_supports": 29,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16451612903225807,
+            "false_support_rate": 0.125,
+            "false_support_wilson_95": [
+              0.0884602206359889,
+              0.17375601195486795
+            ]
+          },
+          {
+            "threshold": 0.08513180166482925,
+            "operating_point": false,
+            "auto_supported": 52,
+            "true_supports": 23,
+            "false_supports": 29,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.16774193548387098,
+            "false_support_rate": 0.125,
+            "false_support_wilson_95": [
+              0.0884602206359889,
+              0.17375601195486795
+            ]
+          },
+          {
+            "threshold": 0.07588130980730057,
+            "operating_point": false,
+            "auto_supported": 53,
+            "true_supports": 23,
+            "false_supports": 30,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.17096774193548386,
+            "false_support_rate": 0.12931034482758622,
+            "false_support_wilson_95": [
+              0.09210078121181584,
+              0.1785957245676519
+            ]
+          },
+          {
+            "threshold": 0.07355737686157227,
+            "operating_point": false,
+            "auto_supported": 54,
+            "true_supports": 23,
+            "false_supports": 31,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.17419354838709677,
+            "false_support_rate": 0.1336206896551724,
+            "false_support_wilson_95": [
+              0.0957563324493997,
+              0.18342044651867884
+            ]
+          },
+          {
+            "threshold": 0.06804367154836655,
+            "operating_point": false,
+            "auto_supported": 55,
+            "true_supports": 23,
+            "false_supports": 32,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1774193548387097,
+            "false_support_rate": 0.13793103448275862,
+            "false_support_wilson_95": [
+              0.09942628225840744,
+              0.18823076989828197
+            ]
+          },
+          {
+            "threshold": 0.06346237659454346,
+            "operating_point": false,
+            "auto_supported": 56,
+            "true_supports": 23,
+            "false_supports": 33,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.18064516129032257,
+            "false_support_rate": 0.14224137931034483,
+            "false_support_wilson_95": [
+              0.103110082806243,
+              0.19302724253905723
+            ]
+          },
+          {
+            "threshold": 0.05897104740142822,
+            "operating_point": false,
+            "auto_supported": 57,
+            "true_supports": 23,
+            "false_supports": 34,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.18387096774193548,
+            "false_support_rate": 0.14655172413793102,
+            "false_support_wilson_95": [
+              0.10680722604179388,
+              0.1978103724921172
+            ]
+          },
+          {
+            "threshold": 0.05459707975387573,
+            "operating_point": false,
+            "auto_supported": 58,
+            "true_supports": 23,
+            "false_supports": 35,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1870967741935484,
+            "false_support_rate": 0.15086206896551724,
+            "false_support_wilson_95": [
+              0.11051723978858644,
+              0.20258063193393547
+            ]
+          },
+          {
+            "threshold": 0.05458418279886246,
+            "operating_point": false,
+            "auto_supported": 59,
+            "true_supports": 23,
+            "false_supports": 36,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.19032258064516128,
+            "false_support_rate": 0.15517241379310345,
+            "false_support_wilson_95": [
+              0.1142396843211226,
+              0.2073384605900102
+            ]
+          },
+          {
+            "threshold": 0.05318571627140045,
+            "operating_point": false,
+            "auto_supported": 60,
+            "true_supports": 23,
+            "false_supports": 37,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1935483870967742,
+            "false_support_rate": 0.15948275862068967,
+            "false_support_wilson_95": [
+              0.11797414935320577,
+              0.21208426874653785
+            ]
+          },
+          {
+            "threshold": 0.05177966132760048,
+            "operating_point": false,
+            "auto_supported": 61,
+            "true_supports": 23,
+            "false_supports": 38,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.1967741935483871,
+            "false_support_rate": 0.16379310344827586,
+            "false_support_wilson_95": [
+              0.12172025137915257,
+              0.21681843990920188
+            ]
+          },
+          {
+            "threshold": 0.04544366896152496,
+            "operating_point": false,
+            "auto_supported": 62,
+            "true_supports": 24,
+            "false_supports": 38,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2,
+            "false_support_rate": 0.16379310344827586,
+            "false_support_wilson_95": [
+              0.12172025137915257,
+              0.21681843990920188
+            ]
+          },
+          {
+            "threshold": 0.04069092869758606,
+            "operating_point": false,
+            "auto_supported": 63,
+            "true_supports": 24,
+            "false_supports": 39,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2032258064516129,
+            "false_support_rate": 0.16810344827586207,
+            "false_support_wilson_95": [
+              0.12547763131856401,
+              0.22154133315840127
+            ]
+          },
+          {
+            "threshold": 0.030802562832832336,
+            "operating_point": false,
+            "auto_supported": 64,
+            "true_supports": 24,
+            "false_supports": 40,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2064516129032258,
+            "false_support_rate": 0.1724137931034483,
+            "false_support_wilson_95": [
+              0.129245952423288,
+              0.2262532852422881
+            ]
+          },
+          {
+            "threshold": 0.029300566762685776,
+            "operating_point": false,
+            "auto_supported": 65,
+            "true_supports": 25,
+            "false_supports": 40,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.20967741935483872,
+            "false_support_rate": 0.1724137931034483,
+            "false_support_wilson_95": [
+              0.129245952423288,
+              0.2262532852422881
+            ]
+          },
+          {
+            "threshold": 0.027448562905192375,
+            "operating_point": false,
+            "auto_supported": 66,
+            "true_supports": 25,
+            "false_supports": 41,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2129032258064516,
+            "false_support_rate": 0.17672413793103448,
+            "false_support_wilson_95": [
+              0.13302489841171428,
+              0.23095461244247267
+            ]
+          },
+          {
+            "threshold": 0.02055218257009983,
+            "operating_point": false,
+            "auto_supported": 67,
+            "true_supports": 25,
+            "false_supports": 42,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2161290322580645,
+            "false_support_rate": 0.1810344827586207,
+            "false_support_wilson_95": [
+              0.1368141718008994,
+              0.2356456122418984
+            ]
+          },
+          {
+            "threshold": 0.019926507025957108,
+            "operating_point": false,
+            "auto_supported": 68,
+            "true_supports": 25,
+            "false_supports": 43,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.21935483870967742,
+            "false_support_rate": 0.1853448275862069,
+            "false_support_wilson_95": [
+              0.14061349241144597,
+              0.2403265648199627
+            ]
+          },
+          {
+            "threshold": 0.019716529175639153,
+            "operating_point": false,
+            "auto_supported": 69,
+            "true_supports": 25,
+            "false_supports": 44,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.22258064516129034,
+            "false_support_rate": 0.1896551724137931,
+            "false_support_wilson_95": [
+              0.14442259602373808,
+              0.24499773439628136
+            ]
+          },
+          {
+            "threshold": 0.016918761655688286,
+            "operating_point": false,
+            "auto_supported": 70,
+            "true_supports": 25,
+            "false_supports": 45,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.22580645161290322,
+            "false_support_rate": 0.1939655172413793,
+            "false_support_wilson_95": [
+              0.14824123316720372,
+              0.2496593704414266
+            ]
+          },
+          {
+            "threshold": 0.016289599239826202,
+            "operating_point": false,
+            "auto_supported": 71,
+            "true_supports": 25,
+            "false_supports": 46,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.22903225806451613,
+            "false_support_rate": 0.19827586206896552,
+            "false_support_wilson_95": [
+              0.1520691680268449,
+              0.25431170877039627
+            ]
+          },
+          {
+            "threshold": 0.015940435230731964,
+            "operating_point": false,
+            "auto_supported": 72,
+            "true_supports": 25,
+            "false_supports": 47,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.23225806451612904,
+            "false_support_rate": 0.2025862068965517,
+            "false_support_wilson_95": [
+              0.15590617745344196,
+              0.25895497253241007
+            ]
+          },
+          {
+            "threshold": 0.015204083174467087,
+            "operating_point": false,
+            "auto_supported": 73,
+            "true_supports": 25,
+            "false_supports": 48,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.23548387096774193,
+            "false_support_rate": 0.20689655172413793,
+            "false_support_wilson_95": [
+              0.15975205006566406,
+              0.26358937310879876
+            ]
+          },
+          {
+            "threshold": 0.015174287371337414,
+            "operating_point": false,
+            "auto_supported": 74,
+            "true_supports": 26,
+            "false_supports": 48,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.23870967741935484,
+            "false_support_rate": 0.20689655172413793,
+            "false_support_wilson_95": [
+              0.15975205006566406,
+              0.26358937310879876
+            ]
+          },
+          {
+            "threshold": 0.013460222631692886,
+            "operating_point": false,
+            "auto_supported": 75,
+            "true_supports": 26,
+            "false_supports": 49,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.24193548387096775,
+            "false_support_rate": 0.21120689655172414,
+            "false_support_wilson_95": [
+              0.1636065854338692,
+              0.2682151109292045
+            ]
+          },
+          {
+            "threshold": 0.013420508243143559,
+            "operating_point": false,
+            "auto_supported": 76,
+            "true_supports": 26,
+            "false_supports": 50,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.24516129032258063,
+            "false_support_rate": 0.21551724137931033,
+            "false_support_wilson_95": [
+              0.16746959333669437,
+              0.2728323762149901
+            ]
+          },
+          {
+            "threshold": 0.011565936729311943,
+            "operating_point": false,
+            "auto_supported": 77,
+            "true_supports": 26,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.24838709677419354,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.010661561973392963,
+            "operating_point": false,
+            "auto_supported": 78,
+            "true_supports": 27,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.25161290322580643,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.010641409084200859,
+            "operating_point": false,
+            "auto_supported": 79,
+            "true_supports": 28,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.25483870967741934,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.010336176492273808,
+            "operating_point": false,
+            "auto_supported": 80,
+            "true_supports": 29,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.25806451612903225,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.010189147666096687,
+            "operating_point": false,
+            "auto_supported": 81,
+            "true_supports": 30,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.26129032258064516,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.00982984621077776,
+            "operating_point": false,
+            "auto_supported": 82,
+            "true_supports": 31,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2645161290322581,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.009323645383119583,
+            "operating_point": false,
+            "auto_supported": 83,
+            "true_supports": 32,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.267741935483871,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.008609919808804989,
+            "operating_point": false,
+            "auto_supported": 84,
+            "true_supports": 33,
+            "false_supports": 51,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2709677419354839,
+            "false_support_rate": 0.21982758620689655,
+            "false_support_wilson_95": [
+              0.1713408930826645,
+              0.2774413496576309
+            ]
+          },
+          {
+            "threshold": 0.008444594219326973,
+            "operating_point": false,
+            "auto_supported": 85,
+            "true_supports": 33,
+            "false_supports": 52,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.27419354838709675,
+            "false_support_rate": 0.22413793103448276,
+            "false_support_wilson_95": [
+              0.17522031289001047,
+              0.2820422030388957
+            ]
+          },
+          {
+            "threshold": 0.0076527358032763,
+            "operating_point": false,
+            "auto_supported": 86,
+            "true_supports": 34,
+            "false_supports": 52,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.27741935483870966,
+            "false_support_rate": 0.22413793103448276,
+            "false_support_wilson_95": [
+              0.17522031289001047,
+              0.2820422030388957
+            ]
+          },
+          {
+            "threshold": 0.007497049868106842,
+            "operating_point": false,
+            "auto_supported": 87,
+            "true_supports": 34,
+            "false_supports": 53,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2806451612903226,
+            "false_support_rate": 0.22844827586206898,
+            "false_support_wilson_95": [
+              0.17910768931871895,
+              0.28663509979879814
+            ]
+          },
+          {
+            "threshold": 0.0061683920212090015,
+            "operating_point": false,
+            "auto_supported": 88,
+            "true_supports": 34,
+            "false_supports": 54,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2838709677419355,
+            "false_support_rate": 0.23275862068965517,
+            "false_support_wilson_95": [
+              0.18300286674954824,
+              0.29122019555657963
+            ]
+          },
+          {
+            "threshold": 0.005853638052940369,
+            "operating_point": false,
+            "auto_supported": 89,
+            "true_supports": 34,
+            "false_supports": 55,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2870967741935484,
+            "false_support_rate": 0.23706896551724138,
+            "false_support_wilson_95": [
+              0.1869056969053649,
+              0.2957976385893738
+            ]
+          },
+          {
+            "threshold": 0.004992322064936161,
+            "operating_point": false,
+            "auto_supported": 90,
+            "true_supports": 34,
+            "false_supports": 56,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2903225806451613,
+            "false_support_rate": 0.2413793103448276,
+            "false_support_wilson_95": [
+              0.19081603841068845,
+              0.30036757027266114
+            ]
+          },
+          {
+            "threshold": 0.004963391460478306,
+            "operating_point": false,
+            "auto_supported": 91,
+            "true_supports": 34,
+            "false_supports": 57,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.29354838709677417,
+            "false_support_rate": 0.24568965517241378,
+            "false_support_wilson_95": [
+              0.1947337563858002,
+              0.3049301254861602
+            ]
+          },
+          {
+            "threshold": 0.004885073285549879,
+            "operating_point": false,
+            "auto_supported": 92,
+            "true_supports": 34,
+            "false_supports": 58,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.2967741935483871,
+            "false_support_rate": 0.25,
+            "false_support_wilson_95": [
+              0.19865872207217536,
+              0.3094854329883958
+            ]
+          },
+          {
+            "threshold": 0.0046011582016944885,
+            "operating_point": false,
+            "auto_supported": 93,
+            "true_supports": 35,
+            "false_supports": 58,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3,
+            "false_support_rate": 0.25,
+            "false_support_wilson_95": [
+              0.19865872207217536,
+              0.3094854329883958
+            ]
+          },
+          {
+            "threshold": 0.004450108855962753,
+            "operating_point": false,
+            "auto_supported": 94,
+            "true_supports": 35,
+            "false_supports": 59,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3032258064516129,
+            "false_support_rate": 0.2543103448275862,
+            "false_support_wilson_95": [
+              0.2025908124863538,
+              0.3140336157628283
+            ]
+          },
+          {
+            "threshold": 0.004102726932615042,
+            "operating_point": false,
+            "auto_supported": 95,
+            "true_supports": 35,
+            "false_supports": 60,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3064516129032258,
+            "false_support_rate": 0.25862068965517243,
+            "false_support_wilson_95": [
+              0.20652991009967403,
+              0.31857479133811895
+            ]
+          },
+          {
+            "threshold": 0.003925534896552563,
+            "operating_point": false,
+            "auto_supported": 96,
+            "true_supports": 36,
+            "false_supports": 60,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3096774193548387,
+            "false_support_rate": 0.25862068965517243,
+            "false_support_wilson_95": [
+              0.20652991009967403,
+              0.31857479133811895
+            ]
+          },
+          {
+            "threshold": 0.0034626901615411043,
+            "operating_point": false,
+            "auto_supported": 97,
+            "true_supports": 36,
+            "false_supports": 61,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.31290322580645163,
+            "false_support_rate": 0.2629310344827586,
+            "false_support_wilson_95": [
+              0.21047590254156862,
+              0.32310907208483514
+            ]
+          },
+          {
+            "threshold": 0.003408472053706646,
+            "operating_point": false,
+            "auto_supported": 98,
+            "true_supports": 36,
+            "false_supports": 62,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3161290322580645,
+            "false_support_rate": 0.2672413793103448,
+            "false_support_wilson_95": [
+              0.21442868232435872,
+              0.3276365654906558
+            ]
+          },
+          {
+            "threshold": 0.0031400304287672043,
+            "operating_point": false,
+            "auto_supported": 99,
+            "true_supports": 37,
+            "false_supports": 62,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3193548387096774,
+            "false_support_rate": 0.2672413793103448,
+            "false_support_wilson_95": [
+              0.21442868232435872,
+              0.3276365654906558
+            ]
+          },
+          {
+            "threshold": 0.003042630385607481,
+            "operating_point": false,
+            "auto_supported": 100,
+            "true_supports": 37,
+            "false_supports": 63,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3225806451612903,
+            "false_support_rate": 0.27155172413793105,
+            "false_support_wilson_95": [
+              0.21838814658769606,
+              0.33215737441592946
+            ]
+          },
+          {
+            "threshold": 0.0030235019512474537,
+            "operating_point": false,
+            "auto_supported": 101,
+            "true_supports": 37,
+            "false_supports": 64,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3258064516129032,
+            "false_support_rate": 0.27586206896551724,
+            "false_support_wilson_95": [
+              0.22235419686098826,
+              0.336671597331248
+            ]
+          },
+          {
+            "threshold": 0.002732922090217471,
+            "operating_point": false,
+            "auto_supported": 102,
+            "true_supports": 37,
+            "false_supports": 65,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.32903225806451614,
+            "false_support_rate": 0.2801724137931034,
+            "false_support_wilson_95": [
+              0.22632673884231025,
+              0.34117932853853683
+            ]
+          },
+          {
+            "threshold": 0.0022343771997839212,
+            "operating_point": false,
+            "auto_supported": 103,
+            "true_supports": 38,
+            "false_supports": 65,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.33225806451612905,
+            "false_support_rate": 0.2801724137931034,
+            "false_support_wilson_95": [
+              0.22632673884231025,
+              0.34117932853853683
+            ]
+          },
+          {
+            "threshold": 0.0017799673369154334,
+            "operating_point": false,
+            "auto_supported": 104,
+            "true_supports": 38,
+            "false_supports": 66,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.33548387096774196,
+            "false_support_rate": 0.28448275862068967,
+            "false_support_wilson_95": [
+              0.23030568219244732,
+              0.3456806583770106
+            ]
+          },
+          {
+            "threshold": 0.0015215687453746796,
+            "operating_point": false,
+            "auto_supported": 105,
+            "true_supports": 39,
+            "false_supports": 66,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3387096774193548,
+            "false_support_rate": 0.28448275862068967,
+            "false_support_wilson_95": [
+              0.23030568219244732,
+              0.3456806583770106
+            ]
+          },
+          {
+            "threshold": 0.0014290222898125648,
+            "operating_point": false,
+            "auto_supported": 106,
+            "true_supports": 39,
+            "false_supports": 67,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3419354838709677,
+            "false_support_rate": 0.28879310344827586,
+            "false_support_wilson_95": [
+              0.2342909403428502,
+              0.35017567341521866
+            ]
+          },
+          {
+            "threshold": 0.0013602422550320625,
+            "operating_point": false,
+            "auto_supported": 107,
+            "true_supports": 39,
+            "false_supports": 68,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.34516129032258064,
+            "false_support_rate": 0.29310344827586204,
+            "false_support_wilson_95": [
+              0.23828243031639612,
+              0.3546644566302835
+            ]
+          },
+          {
+            "threshold": 0.0012019609566777945,
+            "operating_point": false,
+            "auto_supported": 108,
+            "true_supports": 40,
+            "false_supports": 68,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.34838709677419355,
+            "false_support_rate": 0.29310344827586204,
+            "false_support_wilson_95": [
+              0.23828243031639612,
+              0.3546644566302835
+            ]
+          },
+          {
+            "threshold": 0.0011795609025284648,
+            "operating_point": false,
+            "auto_supported": 109,
+            "true_supports": 40,
+            "false_supports": 69,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.35161290322580646,
+            "false_support_rate": 0.2974137931034483,
+            "false_support_wilson_95": [
+              0.24228007255995446,
+              0.3591470875753361
+            ]
+          },
+          {
+            "threshold": 0.001159669365733862,
+            "operating_point": false,
+            "auto_supported": 110,
+            "true_supports": 40,
+            "false_supports": 70,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3548387096774194,
+            "false_support_rate": 0.3017241379310345,
+            "false_support_wilson_95": [
+              0.24628379078784707,
+              0.3636236425360542
+            ]
+          },
+          {
+            "threshold": 0.0008851351449266076,
+            "operating_point": false,
+            "auto_supported": 111,
+            "true_supports": 40,
+            "false_supports": 71,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3580645161290323,
+            "false_support_rate": 0.30603448275862066,
+            "false_support_wilson_95": [
+              0.2502935118353784,
+              0.36809419467713367
+            ]
+          },
+          {
+            "threshold": 0.0007660093833692372,
+            "operating_point": false,
+            "auto_supported": 112,
+            "true_supports": 40,
+            "false_supports": 72,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.36129032258064514,
+            "false_support_rate": 0.3103448275862069,
+            "false_support_wilson_95": [
+              0.2543091655216827,
+              0.37255881417944037
+            ]
+          },
+          {
+            "threshold": 0.000760431110393256,
+            "operating_point": false,
+            "auto_supported": 113,
+            "true_supports": 41,
+            "false_supports": 72,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.36451612903225805,
+            "false_support_rate": 0.3103448275862069,
+            "false_support_wilson_95": [
+              0.2543091655216827,
+              0.37255881417944037
+            ]
+          },
+          {
+            "threshold": 0.0006561971385963261,
+            "operating_point": false,
+            "auto_supported": 114,
+            "true_supports": 41,
+            "false_supports": 73,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.36774193548387096,
+            "false_support_rate": 0.3146551724137931,
+            "false_support_wilson_95": [
+              0.2583306845212028,
+              0.37701756836853106
+            ]
+          },
+          {
+            "threshold": 0.0005475436919368804,
+            "operating_point": false,
+            "auto_supported": 115,
+            "true_supports": 41,
+            "false_supports": 74,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3709677419354839,
+            "false_support_rate": 0.31896551724137934,
+            "false_support_wilson_95": [
+              0.26235800424317757,
+              0.38147052183516716
+            ]
+          },
+          {
+            "threshold": 0.0004826804797630757,
+            "operating_point": false,
+            "auto_supported": 116,
+            "true_supports": 42,
+            "false_supports": 74,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3741935483870968,
+            "false_support_rate": 0.31896551724137934,
+            "false_support_wilson_95": [
+              0.26235800424317757,
+              0.38147052183516716
+            ]
+          },
+          {
+            "threshold": 0.0002135976537829265,
+            "operating_point": false,
+            "auto_supported": 117,
+            "true_supports": 43,
+            "false_supports": 74,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.3774193548387097,
+            "false_support_rate": 0.31896551724137934,
+            "false_support_wilson_95": [
+              0.26235800424317757,
+              0.38147052183516716
+            ]
+          },
+          {
+            "threshold": 0.00015625265950802714,
+            "operating_point": false,
+            "auto_supported": 118,
+            "true_supports": 43,
+            "false_supports": 75,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.38064516129032255,
+            "false_support_rate": 0.3232758620689655,
+            "false_support_wilson_95": [
+              0.2663910627185647,
+              0.3859177365483908
+            ]
+          },
+          {
+            "threshold": 0.00014936746447347105,
+            "operating_point": false,
+            "auto_supported": 119,
+            "true_supports": 44,
+            "false_supports": 75,
+            "cases": 310,
+            "non_supported_cases": 232,
+            "coverage": 0.38387096774193546,
+            "false_support_rate": 0.3232758620689655,
+            "false_support_wilson_95": [
+              0.2663910627185647,
+              0.3859177365483908
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Next.js, TypeScript, React Flow, Tailwind CSS, TanStack Query, Python, FastAPI, 
 
 **Validated behavior**
 
-The author-generated procurement suite recorded zero unsafe approvals in 164 review-or-block cases. The acceptance suite detected ledger tampering. In the Quotation mismatch demo, Rust routes a structured amount conflict to `REVIEW`, while the separate AVeriTeC text verification gate identified 0 of 26 mixed-evidence claims. The text gate routed 299 of 310 cases to review. The two incorrect support calls versus four for the same-model baseline do not establish a difference.
+The Quotation mismatch demo shows Rust routing a structured amount conflict to review, with both source documents linked in the evidence graph. The acceptance suite checks altered-ledger detection and confirms that a reviewed outcome changes the next reliability estimate. A separate AVeriTeC experiment measures automatic support, incorrect support, and review workload on published claim excerpts. [Demo walkthrough](DEMO_SCRIPT.md)
 
 **Evaluator links**
 

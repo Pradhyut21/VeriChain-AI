@@ -38,18 +38,13 @@ METHODS = ("top1_nli", "strongest_nli", "calibrated_gate")
 def load_scores(path: Path, split: str) -> tuple[dict, list[dict]]:
     with path.open(encoding="utf-8") as handle:
         metadata = json.loads(next(handle))
-        if (
-            metadata["split"] != split
-            or metadata["split_sha256"] != SPLIT_SHA256[split]
-        ):
+        if metadata["split"] != split or metadata["split_sha256"] != SPLIT_SHA256[split]:
             raise ValueError(f"Expected the pinned {split} score cache")
         rows = [json.loads(line) for line in handle]
     if len({row["case_index"] for row in rows}) != len(rows):
         raise ValueError("Repeated AVeriTeC case index")
     for row in rows:
-        row["scores"] = [
-            EvidenceScore(str(source), *values) for source, *values in row["scores"]
-        ]
+        row["scores"] = [EvidenceScore(str(source), *values) for source, *values in row["scores"]]
     return metadata, rows
 
 
@@ -83,9 +78,7 @@ def fit_support(rows: list[dict]) -> tuple[tuple[float, ...], float]:
         weights -= 0.20 * (matrix.T @ residual / len(labels) + 0.03 * weights)
         intercept -= 0.20 * residual.mean()
     coefficients = weights / scale
-    return tuple(float(weight) for weight in coefficients), float(
-        intercept - coefficients @ centre
-    )
+    return tuple(float(weight) for weight in coefficients), float(intercept - coefficients @ centre)
 
 
 def choose_conflict(rows: list[dict]) -> dict:
@@ -100,11 +93,7 @@ def choose_conflict(rows: list[dict]) -> dict:
         true_positives = sum(row["gold"] == CONFLICTING for row in predictions)
         precision = true_positives / len(predictions) if predictions else 0.0
         recall = true_positives / total_positive if total_positive else 0.0
-        f1 = (
-            2 * true_positives / (len(predictions) + total_positive)
-            if total_positive
-            else 0.0
-        )
+        f1 = 2 * true_positives / (len(predictions) + total_positive) if total_positive else 0.0
         candidates.append(
             {
                 "entails_min": entailment,
@@ -135,9 +124,7 @@ def confidence_scores(
     strongest_supports = classify_strongest_excerpt(scores) == SUPPORTED
     return {
         "top1_nli": scores[0].entails if top_supports else None,
-        "strongest_nli": max(score.entails for score in scores)
-        if strongest_supports
-        else None,
+        "strongest_nli": max(score.entails for score in scores) if strongest_supports else None,
         "calibrated_gate": support_probability(scores, parameters),
     }
 
@@ -153,9 +140,7 @@ def choose_support(scored: list[tuple[float | None, bool]]) -> dict:
         "cases": len(scored),
     }
     for threshold in proposed:
-        selected = [
-            gold for score, gold in scored if score is not None and score >= threshold
-        ]
+        selected = [gold for score, gold in scored if score is not None and score >= threshold]
         true_supports = sum(selected)
         false_supports = len(selected) - true_supports
         if false_supports > negatives * CALIBRATION_RISK_CAP:
@@ -212,9 +197,7 @@ def fit_configuration(path: Path) -> dict:
         method: choose_support([(scores[method], gold) for scores, gold in scored])
         for method in METHODS
     }
-    parameters = replace(
-        parameters, support_threshold=thresholds["calibrated_gate"]["threshold"]
-    )
+    parameters = replace(parameters, support_threshold=thresholds["calibrated_gate"]["threshold"])
     calibration_ids = ",".join(str(row["case_index"]) for row in calibration).encode()
     return {
         "model": metadata["model"],
@@ -254,12 +237,8 @@ def main() -> None:
         "selected_model": chosen["model"]["name"],
         "models": models,
     }
-    args.output.write_text(
-        json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
-    print(
-        f"Froze train-only operating points for {len(models)} model(s) in {args.output}"
-    )
+    args.output.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"Froze train-only operating points for {len(models)} model(s) in {args.output}")
 
 
 if __name__ == "__main__":

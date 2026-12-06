@@ -40,21 +40,16 @@ def baseline_label(label: str, score: float | None, threshold: float) -> str:
     return label
 
 
-def report_model(
-    metadata: dict, rows: list[dict], settings: dict
-) -> tuple[dict, list[dict]]:
+def report_model(metadata: dict, rows: list[dict], settings: dict) -> tuple[dict, list[dict]]:
     parameters = GateParameters(**settings["parameters"])
     thresholds = {
-        method: settings["support_calibration"][method]["threshold"]
-        for method in METHODS
+        method: settings["support_calibration"][method]["threshold"] for method in METHODS
     }
     evaluated = []
     for row in rows:
         scores = row["scores"]
         confidence = confidence_scores(scores, parameters)
-        conflict = conflicting_sources(
-            scores, parameters.entails_min, parameters.contradicts_min
-        )
+        conflict = conflicting_sources(scores, parameters.entails_min, parameters.contradicts_min)
         calibrated = classify_calibrated(scores, parameters)
         evaluated.append(
             {
@@ -71,18 +66,14 @@ def report_model(
                     thresholds["strongest_nli"],
                 ),
                 "calibrated_gate": calibrated,
-                "calibrated_route": "AUTO_SUPPORT"
-                if calibrated == SUPPORTED
-                else "REVIEW",
+                "calibrated_route": "AUTO_SUPPORT" if calibrated == SUPPORTED else "REVIEW",
                 "legacy_gate": classify_with_gate(scores),
                 "support_scores": confidence,
                 "conflict_source_ids": conflict,
                 "elapsed_ms": row["elapsed_ms"],
             }
         )
-    systems = {
-        method: summarize(evaluated, method) for method in (*METHODS, "legacy_gate")
-    }
+    systems = {method: summarize(evaluated, method) for method in (*METHODS, "legacy_gate")}
     curves = {
         method: sweep_support(
             [row["support_scores"][method] for row in evaluated],
@@ -112,11 +103,11 @@ def pct(numerator: int, denominator: int) -> str:
 
 def markdown(result: dict) -> str:
     selected = next(
-        model
-        for model in result["models"]
-        if model["model"]["name"] == result["selected_model"]
+        model for model in result["models"] if model["model"]["name"] == result["selected_model"]
     )
     cap = result["risk_cap"]
+    gate = selected["systems"]["calibrated_gate"]
+    original = selected["systems"]["legacy_gate"]
     lines = [
         "# AVeriTeC risk and coverage",
         "",
@@ -127,6 +118,10 @@ def markdown(result: dict) -> str:
         f"The predeclared primary model is **{result['selected_model']}**. The support threshold for each "
         "method targets at most 0.75% empirical incorrect support on an internal train calibration "
         "partition. The development reference target is 1%.",
+        "",
+        f"The calibrated primary gate supported {gate['true_supports']} publisher-supported claims, "
+        f"compared with {original['true_supports']} for the original gate. Their incorrect-support "
+        f"counts were {gate['false_supports']} and {original['false_supports']}, respectively.",
         "",
         "## Frozen development operating points",
         "",
@@ -165,7 +160,8 @@ def markdown(result: dict) -> str:
             "",
             "The latency column measures shared CPU passage ranking and inference for up to five "
             "excerpts per claim, including for the top-passage baseline. It excludes model loading "
-            "and network retrieval. Identical values across methods indicate reuse of that score cache.",
+            "and network retrieval. Identical values across methods indicate reuse of that score cache. "
+            "The CPU scores came from local development runs with varying background load.",
             "",
             "## Reading the curve",
             "",
@@ -223,9 +219,7 @@ def main() -> None:
                 f"Model revision or checksum differs from the frozen configuration: {name}"
             )
         if {row["case_index"] for row in rows} != original:
-            raise ValueError(
-                f"{name} did not score the original eligible development rows"
-            )
+            raise ValueError(f"{name} did not score the original eligible development rows")
         model, evaluated = report_model(metadata, rows, settings.pop(name))
         models.append(model)
         predictions.extend({"model": name, **row} for row in evaluated)
@@ -249,14 +243,9 @@ def main() -> None:
         ("AVERITEC_RISK_COVERAGE.md", markdown(result)),
     ):
         (args.output / name).write_text(contents, encoding="utf-8", newline="\n")
-    selected = next(
-        model for model in models if model["model"]["name"] == frozen["selected_model"]
-    )
+    selected = next(model for model in models if model["model"]["name"] == frozen["selected_model"])
     write_risk_coverage_svg(
-        {
-            METHOD_LABELS[key]: points
-            for key, points in selected["risk_coverage"].items()
-        },
+        {METHOD_LABELS[key]: points for key, points in selected["risk_coverage"].items()},
         args.output / "averitec-risk-coverage.svg",
         title="AVeriTeC development risk and coverage",
         max_wrong_support_rate=result["risk_cap"],

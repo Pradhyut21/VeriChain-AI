@@ -37,9 +37,7 @@ def verified_file(url: str, path: Path, expected: str) -> bytes:
 
 
 def score_split(args) -> None:
-    if args.eligible_limit is not None and (
-        args.split != "train" or args.eligible_limit <= 0
-    ):
+    if args.eligible_limit is not None and (args.split != "train" or args.eligible_limit <= 0):
         raise ValueError("A positive score budget is available only for training")
     split_hash = SPLIT_SHA256[args.split]
     data = json.loads(
@@ -91,9 +89,7 @@ def score_split(args) -> None:
         output.write(json.dumps(metadata) + "\n")
         for index, row, candidates in eligible:
             start = time.perf_counter()
-            scores = verifier.score(
-                row["claim"], rank_bm25(row["claim"], candidates)[:5]
-            )
+            scores = verifier.score(row["claim"], rank_bm25(row["claim"], candidates)[:5])
             elapsed = round((time.perf_counter() - start) * 1000, 3)
             sources = list(dict.fromkeys(score.source for score in scores))
             output.write(
@@ -120,9 +116,7 @@ def score_split(args) -> None:
                 output.flush()
                 print(f"{args.split}: scored {count} eligible cases", flush=True)
     partial.replace(args.output)
-    print(
-        f"{args.split}: scored {count}/{len(data)} cases into {args.output}", flush=True
-    )
+    print(f"{args.split}: scored {count}/{len(data)} cases into {args.output}", flush=True)
 
 
 def main() -> None:
@@ -131,9 +125,7 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--model-path", type=Path)
     parser.add_argument("--model-manifest", type=Path)
-    parser.add_argument(
-        "--eligible-limit", type=int, help="Predeclared train-only CPU budget"
-    )
+    parser.add_argument("--eligible-limit", type=int, help="Predeclared train-only CPU budget")
     parser.add_argument("--output", type=Path, required=True)
     score_split(parser.parse_args())
 
