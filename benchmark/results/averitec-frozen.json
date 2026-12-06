@@ -117,6 +117,98 @@
         "support_intercept": -0.7653560941484547,
         "support_score_method": "logistic"
       }
+    },
+    {
+      "model": {
+        "name": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "license": "Apache-2.0",
+        "assets": {
+          "config.json": "897e756eb59d3183adb505952e7910e7cbc7750a43f3b3747a96b688d2b02a47",
+          "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "onnx/model_quint8_avx2.onnx": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b"
+        }
+      },
+      "training_dataset_sha256": "ae5eda7c42ddf1695ef185a7ba1bc716928f5adf57103e4f78aae5f9afe00f9c",
+      "training_score_sha256": "1526c07a2037a19fd1addaa1c712c76bcade6f5fda6f0a6a3a4dddeb3ccbade6",
+      "eligible_limit": 360,
+      "training_rows": 360,
+      "fit_rows": 242,
+      "calibration_rows": 118,
+      "calibration_split_sha256": "7b6863c50e542f07ede3482b6c9754d2419acf07b71b65712ad6c6ed918d0cd8",
+      "calibration_labels": {
+        "Conflicting Evidence/Cherrypicking": 8,
+        "Not Enough Evidence": 10,
+        "Refuted": 69,
+        "Supported": 31
+      },
+      "conflict_calibration": {
+        "entails_min": 0.85,
+        "contradicts_min": 0.85,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct_conflicts": 0,
+        "predicted_conflicts": 3,
+        "mixed_cases": 8
+      },
+      "support_score_calibration": {
+        "logistic": {
+          "threshold": 0.7124836778329829,
+          "true_supports": 3,
+          "false_supports": 0,
+          "non_supported_cases": 87,
+          "cases": 118
+        },
+        "raw_entailment": {
+          "threshold": 0.9846237301826477,
+          "true_supports": 5,
+          "false_supports": 0,
+          "non_supported_cases": 87,
+          "cases": 118
+        }
+      },
+      "support_calibration": {
+        "top1_nli": {
+          "threshold": 0.9846237301826477,
+          "true_supports": 5,
+          "false_supports": 0,
+          "non_supported_cases": 87,
+          "cases": 118
+        },
+        "strongest_nli": {
+          "threshold": 0.9846237301826477,
+          "true_supports": 6,
+          "false_supports": 0,
+          "non_supported_cases": 87,
+          "cases": 118
+        },
+        "calibrated_gate": {
+          "threshold": 0.9846237301826477,
+          "true_supports": 5,
+          "false_supports": 0,
+          "non_supported_cases": 87,
+          "cases": 118
+        }
+      },
+      "parameters": {
+        "entails_min": 0.85,
+        "contradicts_min": 0.85,
+        "support_threshold": 0.9846237301826477,
+        "support_weights": [
+          0.43611055476385596,
+          0.8401236218806907,
+          -1.0044660455597016,
+          -0.0803242993585101,
+          0.5752492388605108,
+          -1.3255910385084548,
+          -0.06399403353009483,
+          0.6192505891091439,
+          -0.016570537679132212
+        ],
+        "support_intercept": -0.6187882109267112,
+        "support_score_method": "raw_entailment"
+      }
     }
   ]
 }
