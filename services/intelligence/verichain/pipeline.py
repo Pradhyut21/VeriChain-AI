@@ -39,7 +39,11 @@ def contradictions(request, records):
         if norm(row["evidence"]["reference"]) == norm(request.request_reference)
         or row["evidence"]["kind"] == "policy"
     ]
-    items = []
+    items = [
+        {"attribute": "amount within source", "left": row["id"], "right": row["id"], **conflict}
+        for row in same_case
+        if (conflict := row.get("amount_conflict"))
+    ]
     for left, right in combinations(same_case, 2):
         for key, attribute in ATTRIBUTES.items():
             if key == "approval_granted" and left["approval_role"] != right["approval_role"]:

@@ -13,6 +13,25 @@ def test_normalizes_currency_and_dates_without_rounding():
     assert date_of("2026-02-29") is None
 
 
+@pytest.mark.parametrize(
+    "extras",
+    ["Amount Minor: 1245001", "Total Due: USD 12,470.00", "Total Due: unreadable"],
+)
+def test_withholds_disagreeing_totals_and_preserves_exact_source(extras):
+    content = f"Kind: quotation\nAmount: USD 12,450.00\n{extras}"
+    record = extract("quote.txt", content.encode())["records"][0]
+    assert record["evidence"]["amount_minor"] is None
+    assert record["source"]["excerpt"] == content
+    assert record["attributes"]["amount_conflict"]
+
+
+def test_matching_amount_representations_are_usable():
+    content = b"Kind: invoice\nAmount: USD 12,450.00\nAmount Minor: 1245000\nTotal Due: 12450"
+    record = extract("invoice.txt", content)["records"][0]
+    assert record["evidence"]["amount_minor"] == 1245000
+    assert record["attributes"]["amount_conflict"] is None
+
+
 def test_csv_source_locator_and_exact_excerpt():
     row = 'quotation,2026-12-01,PO-12,Atlas Supply,USD,"1,223.09"\r\n'
     doc = extract(

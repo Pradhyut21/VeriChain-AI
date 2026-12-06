@@ -1,0 +1,393 @@
+{
+  "synthetic": true,
+  "cases": 36,
+  "exact_verdicts": 27,
+  "non_approval_cases": 20,
+  "unsafe_approvals": 2,
+  "http_errors": 0,
+  "confusion": {
+    "APPROVE": {
+      "APPROVE": 9,
+      "REVIEW": 7
+    },
+    "REVIEW": {
+      "REVIEW": 16,
+      "APPROVE": 2
+    },
+    "BLOCK": {
+      "BLOCK": 2
+    }
+  },
+  "predictions": [
+    {
+      "id": "ocr-01",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 2112.03,
+      "expected": "APPROVE",
+      "annotation": "Page markers do not affect the complete quotation."
+    },
+    {
+      "id": "ocr-02",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1844.74,
+      "expected": "REVIEW",
+      "annotation": "Two unlabelled OCR amounts leave the price unresolved."
+    },
+    {
+      "id": "ocr-03",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1801.47,
+      "expected": "REVIEW",
+      "annotation": "The OCR prefix might be a damaged sign or currency mark."
+    },
+    {
+      "id": "ocr-04",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1625.44,
+      "expected": "REVIEW",
+      "annotation": "An OCR letter in the digits requires source inspection."
+    },
+    {
+      "id": "ocr-05",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1314.39,
+      "expected": "APPROVE",
+      "annotation": "Explicit aliases and a written date preserve all required facts."
+    },
+    {
+      "id": "ocr-06",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1479.69,
+      "expected": "APPROVE",
+      "annotation": "A nonbreaking grouping space leaves the USD value unambiguous."
+    },
+    {
+      "id": "ocr-07",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1430.99,
+      "expected": "APPROVE",
+      "annotation": "Fullwidth digits represent the same exact decimal amount."
+    },
+    {
+      "id": "ocr-08",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1642.37,
+      "expected": "REVIEW",
+      "annotation": "Two different currency amounts appear on the amount line."
+    },
+    {
+      "id": "ocr-09",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1130.67,
+      "expected": "REVIEW",
+      "annotation": "Repairing an OCR letter would require assuming a digit."
+    },
+    {
+      "id": "ocr-10",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "EVIDENCE_CONFLICT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 941.52,
+      "expected": "REVIEW",
+      "annotation": "The vendor spelling cannot be automatically matched exactly."
+    },
+    {
+      "id": "ocr-11",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "MISSING_EVIDENCE",
+        "REFERENCE_MISMATCH"
+      ],
+      "ms": 1142.1,
+      "expected": "REVIEW",
+      "annotation": "The source reference includes an unresolved character."
+    },
+    {
+      "id": "ocr-12",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 980.59,
+      "expected": "APPROVE",
+      "annotation": "Whitespace, casing and an equivalent date do not change field values."
+    },
+    {
+      "id": "currency-01",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1096.18,
+      "expected": "APPROVE",
+      "annotation": "The amount and explicit ISO code agree with the request."
+    },
+    {
+      "id": "currency-02",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1099.96,
+      "expected": "APPROVE",
+      "annotation": "The explicit USD field disambiguates the dollar sign."
+    },
+    {
+      "id": "currency-03",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1475.2,
+      "expected": "APPROVE",
+      "annotation": "US-dollar prefix and currency code agree."
+    },
+    {
+      "id": "currency-04",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1430.38,
+      "expected": "APPROVE",
+      "annotation": "European grouping and the decimal comma express the same USD amount."
+    },
+    {
+      "id": "currency-05",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1892.69,
+      "expected": "APPROVE",
+      "annotation": "The narrow grouping space and decimal comma leave an exact USD amount."
+    },
+    {
+      "id": "currency-06",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1779.03,
+      "expected": "APPROVE",
+      "annotation": "Two decimal digits follow the comma and USD is explicit."
+    },
+    {
+      "id": "currency-07",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 1341.18,
+      "expected": "REVIEW",
+      "annotation": "The quote is denominated in EUR while the request is USD."
+    },
+    {
+      "id": "currency-08",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 1158.5,
+      "expected": "REVIEW",
+      "annotation": "The quote is denominated in CAD while the request is USD."
+    },
+    {
+      "id": "currency-09",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1598.01,
+      "expected": "REVIEW",
+      "annotation": "The explicit AUD amount conflicts with the USD currency field."
+    },
+    {
+      "id": "currency-10",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "EVIDENCE_CONFLICT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 1341.63,
+      "expected": "REVIEW",
+      "annotation": "The currency field names two plausible dollar currencies."
+    },
+    {
+      "id": "currency-11",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1531.49,
+      "expected": "APPROVE",
+      "annotation": "The amount line unambiguously supplies the USD currency code."
+    },
+    {
+      "id": "currency-12",
+      "observed": "BLOCK",
+      "finding_codes": [
+        "BUDGET_OR_CURRENCY",
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1246.82,
+      "expected": "BLOCK",
+      "annotation": "The policy rejects non-USD requests."
+    },
+    {
+      "id": "rounding-01",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1329.87,
+      "expected": "APPROVE",
+      "annotation": "The whole-dollar value equals the request exactly."
+    },
+    {
+      "id": "rounding-02",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1133.84,
+      "expected": "APPROVE",
+      "annotation": "Trailing decimal padding cannot change this amount."
+    },
+    {
+      "id": "rounding-03",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "EVIDENCE_CONFLICT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 994.62,
+      "expected": "REVIEW",
+      "annotation": "The quote is one cent below the request and no tolerance is authorized."
+    },
+    {
+      "id": "rounding-04",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "EVIDENCE_CONFLICT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 1140.93,
+      "expected": "REVIEW",
+      "annotation": "The quote is one cent above the request and no tolerance is authorized."
+    },
+    {
+      "id": "rounding-05",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 980.53,
+      "expected": "APPROVE",
+      "annotation": "An additional zero decimal place leaves the exact cent value unchanged."
+    },
+    {
+      "id": "rounding-06",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1162.25,
+      "expected": "REVIEW",
+      "annotation": "A nonzero fraction of a cent needs a documented rounding rule."
+    },
+    {
+      "id": "rounding-07",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "INCOMPLETE_DOCUMENT",
+        "MISSING_EVIDENCE"
+      ],
+      "ms": 1149.7,
+      "expected": "REVIEW",
+      "annotation": "An approximation does not establish an exact price."
+    },
+    {
+      "id": "rounding-08",
+      "observed": "REVIEW",
+      "finding_codes": [
+        "EVIDENCE_CONFLICT",
+        "MISSING_EVIDENCE",
+        "VERIFIER_CONTRADICTION"
+      ],
+      "ms": 1120.38,
+      "expected": "REVIEW",
+      "annotation": "The two representations give different cent amounts."
+    },
+    {
+      "id": "rounding-09",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1113.44,
+      "expected": "REVIEW",
+      "annotation": "The two representations give different cent amounts."
+    },
+    {
+      "id": "rounding-10",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1003.88,
+      "expected": "REVIEW",
+      "annotation": "The listed amount and amount payable differ without reconciliation."
+    },
+    {
+      "id": "rounding-11",
+      "observed": "BLOCK",
+      "finding_codes": [
+        "BUDGET_OR_CURRENCY"
+      ],
+      "ms": 1942.28,
+      "expected": "BLOCK",
+      "annotation": "The requested amount exceeds the hard cap by one cent."
+    },
+    {
+      "id": "rounding-12",
+      "observed": "APPROVE",
+      "finding_codes": [],
+      "ms": 1509.9,
+      "expected": "APPROVE",
+      "annotation": "The exact hard cap is allowed."
+    }
+  ]
+}

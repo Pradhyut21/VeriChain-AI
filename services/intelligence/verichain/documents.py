@@ -49,18 +49,51 @@ def date_of(value):
     return None
 
 
-def cents(fields):
+def decimal_cents(amount):
     try:
-        if fields.get("amount_minor") is not None:
-            raw = str(fields["amount_minor"]).strip()
-            return int(raw) if re.fullmatch(r"\d{1,13}", raw) else None
-        raw = re.sub(r"^(USD\s*|\$\s*)", "", str(fields.get("amount", "")).strip(), flags=re.I)
+        raw = re.sub(r"^(USD\s*|\$\s*)", "", str(amount).strip(), flags=re.I)
         if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?", raw):
             return None
         value = Decimal(raw.replace(",", "")) * 100
         return int(value) if 0 < value <= 1_000_000_000_000 else None
     except (ValueError, InvalidOperation):
         return None
+
+
+def amount_fields(fields):
+    parsed = {}
+    for key, value in fields.items():
+        kind = norm(key).replace(" ", "_")
+        if kind not in {"amount_minor", "amount", "total_due"}:
+            continue
+        if value is None or not str(value).strip():
+            continue
+        if kind == "amount_minor":
+            raw = str(value).strip()
+            minor = int(raw) if re.fullmatch(r"\d{1,13}", raw) else 0
+            parsed[key] = minor if 0 < minor <= 1_000_000_000_000 else None
+        else:
+            parsed[key] = decimal_cents(value)
+    return parsed
+
+
+def reconciled_cents(parsed):
+    if len(parsed) > 1 and len(set(parsed.values())) != 1:
+        return None
+    amounts = {norm(key).replace(" ", "_"): value for key, value in parsed.items()}
+    return amounts.get("amount_minor", amounts.get("amount"))
+
+
+def cents(fields):
+    return reconciled_cents(amount_fields(fields))
+
+
+def amount_conflict(fields, parsed):
+    if len(set(parsed.values())) < 2:
+        return None
+    left, left_value = next(iter(parsed.items()))
+    right = next(key for key, value in parsed.items() if value != left_value)
+    return {"left_value": f"{left}: {fields[left]}", "right_value": f"{right}: {fields[right]}"}
 
 
 def text_fields(text):
@@ -156,6 +189,7 @@ def extract(filename: str, content: bytes) -> dict:
             "denied": False,
             "rejected": False,
         }.get(approval)
+        amounts = amount_fields(fields)
         evidence = Evidence(
             id=f"{document_id}:{index + 1}",
             document_id=document_id,
@@ -164,7 +198,7 @@ def extract(filename: str, content: bytes) -> dict:
             reference=str(fields.get("reference") or "").strip()[:100] or None,
             excerpt=text,
             vendor=norm(fields.get("vendor") or fields.get("supplier"))[:150] or None,
-            amount_minor=cents(fields),
+            amount_minor=reconciled_cents(amounts),
             currency=norm(fields.get("currency")).upper() or None,
             approval_role=role,
             approval_granted=granted,
@@ -188,6 +222,11 @@ def extract(filename: str, content: bytes) -> dict:
                 "attributes": {
                     "quantity": int(quantity) if re.fullmatch(r"[0-9]{1,10}", quantity) else None,
                     "delivery_on": delivery.isoformat() if delivery else None,
+                    "amount_conflict": (
+                        amount_conflict(fields, amounts)
+                        if kind in {"quotation", "purchase_order", "invoice"}
+                        else None
+                    ),
                 },
             }
         )
